@@ -135,7 +135,11 @@ Au premier lancement, une calibration de 10 secondes vérifie les postures ; la 
 | Index pointé | pointeur 3D ; rester 1,2 s sur une structure ouvre sa fiche |
 | Swipe gauche / droite (main ouverte, geste rapide) | étape suivante / précédente (chapitre 2), chapitre sinon |
 | 🫰 Claquer des doigts (pouce contre majeur, puis claquer) | étape / chapitre suivant |
-| Main ouverte, en mode « À vous » de l'autopalpation | palper le sein : les zones examinées s'allument, une anomalie est cachée |
+| Index pointé près du bord haut / bas d'un panneau | le faire défiler |
+| Index pointé puis pincement rapide | cliquer (bouton, onglet, pastille de couleur…) |
+| ✌️ maintenu | fermer la fenêtre ouverte |
+| Chapitres 2 et 3 : pointer une cellule puis pincer | la saisir dans le **microscope à cellule** ; main ouverte = la faire tourner, pincement = zoomer, ✌️ = la relâcher |
+| Autopalpation, mode « À vous » | **vos vrais doigts** palpent : la pulpe de l'index, du majeur et de l'annulaire, là où on les voit à l'écran, devient un point lumineux ; les zones examinées s'allument, une anomalie est cachée |
 
 Conseils : bonne lumière, main à 40-70 cm de la caméra, paume face à l'écran. Si la webcam est refusée ou absente, la souris, le tactile et le clavier restent disponibles. Sur écran tactile, les gestes webcam sont désactivés.
 
@@ -177,7 +181,7 @@ Le site est statique (`dist/` après `npm run build`). La webcam exige HTTPS.
 
 - **Netlify** (configuration fournie dans `netlify.toml`) : relier le dossier à un compte Netlify, ou glisser-déposer `dist/` sur app.netlify.com/drop.
 - **Vercel** : importer le projet, préréglage « Vite », dossier de sortie `dist`.
-- **GitHub Pages** : définir `base: '/nom-du-depot/'` dans `vite.config.ts` avant le build.
+- **GitHub Pages** (en place) : chaque envoi sur la branche `main` compile et publie le site automatiquement (`.github/workflows/deploy.yml`). Les chemins sont relatifs (`base: './'`), le site marche donc dans le sous-dossier `/CancerVision-3D/`. Pas de fonction serveur sur GitHub Pages : l'assistant répond avec sa base locale. Guide pas à pas : [docs/MISE_EN_LIGNE.md](docs/MISE_EN_LIGNE.md).
 
 Taille : ~1 Mo de code (gzip ~280 ko) + 22 Mo pour la détection des mains, chargés seulement si l'on active les gestes.
 

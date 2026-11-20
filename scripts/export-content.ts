@@ -3,6 +3,7 @@
  * sous forme de liste à cocher, pour une relecture par un professionnel de santé.
  * Usage : npm run export:contenu
  */
+import { CELLS } from '../src/content/cells.ts'
 import { writeFileSync } from 'node:fs'
 import { LAYERS, SOURCES, DISCLAIMER } from '../src/content/layers.ts'
 import { FORMATION_STEPS } from '../src/content/formation.ts'
@@ -86,6 +87,12 @@ h('Côte d’Ivoire — centres et repères (src/content/cotedivoire.ts) — À 
 for (const f of CI_KEY_FACTS) item('Repère', f)
 for (const s of CI_SITES) item(`${s.name} (${s.city})`, s.offer)
 item('Urgences', CI_EMERGENCY.map((e) => `${e.label} ${e.number}`).join(' · '))
+
+h('Microscope à cellule — chapitres 2 et 3 (src/content/cells.ts)')
+for (const c of Object.values(CELLS)) {
+  item(`${c.name} — ${c.tag}`, c.text)
+  for (const f of c.features) item(`${c.name} · ${f.label}`, f.text)
+}
 
 h('Voix off — script documentaire (src/content/narration.ts)')
 const walk = (o: unknown, path: string) => {

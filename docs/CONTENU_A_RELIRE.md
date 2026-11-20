@@ -1,6 +1,6 @@
 # CancerVision 3D — contenus à relire
 
-Document généré le 19/11/2026 à partir du code source (`npm run export:contenu`).
+Document généré le 20/11/2026 à partir du code source (`npm run export:contenu`).
 Pour chaque ligne : cocher si exact, sinon annoter la correction. Les textes se modifient dans `src/content/`.
 
 Mention affichée en permanence : « Outil éducatif, ne remplace pas un avis médical. »
@@ -193,7 +193,7 @@ Sources citées dans le site : Institut National du Cancer (https://www.e-cancer
 - [ ] **Le stress peut-il causer un cancer du sein ?** — Aucun lien direct entre le stress et l’apparition d’un cancer du sein n’a été démontré. Prendre soin de son bien-être reste important, mais le stress n’est pas une cause reconnue.
 - [ ] **L’allaitement protège-t-il ?** — Oui, allaiter réduit légèrement le risque de cancer du sein, d’autant plus que la durée totale d’allaitement est longue.
 - [ ] **À quel âge faut-il se faire dépister ?** — En Côte d’Ivoire, le Programme National de Lutte contre le Cancer (PNLCa) conseille une consultation chaque année et un dépistage à partir de 25 ans : examen des seins par un médecin ou une sage-femme, et mammographie ou échographie quand le médecin la prescrit. Pratiquez aussi l’autopalpation chaque mois. En cas d’antécédents familiaux, parlez-en tôt à votre médecin.
-- [ ] **Comment faire l’autopalpation ?** — Une fois par mois, de préférence après les règles. Devant un miroir, observez vos seins bras baissés puis levés. Puis, avec la pulpe de trois doigts, palpez tout le sein par petits cercles, en suivant toujours le même parcours jusqu’à l’aisselle, et pressez doucement le mamelon. Essayez le mode « À vous » du chapitre 7 !
+- [ ] **Comment faire l’autopalpation ?** — Une fois par mois, de préférence après les règles. Devant un miroir, observez vos seins bras baissés puis levés. Puis, avec la pulpe de trois doigts, palpez tout le sein par petits cercles, en suivant toujours le même parcours jusqu’à l’aisselle, et pressez doucement le mamelon. Essayez maintenant avec votre propre main, devant la webcam.
 - [ ] **La mammographie fait-elle mal ?** — Elle peut être désagréable, car le sein est comprimé quelques secondes entre deux plaques, mais elle dure très peu. Prévoir l’examen en dehors de la semaine précédant les règles le rend souvent plus confortable.
 - [ ] **La mammographie est-elle dangereuse à cause des rayons ?** — La dose de rayons est très faible. Lorsque la mammographie est prescrite par un médecin, le bénéfice (découvrir tôt un cancer) dépasse largement ce risque. Chez les femmes jeunes, l’échographie, sans rayons, est souvent préférée.
 - [ ] **Quelle différence entre mammographie et échographie ?** — La mammographie utilise des rayons X et repère très bien les micro-calcifications. L’échographie utilise des ultrasons, sans rayons, et aide à distinguer un kyste (liquide) d’une masse solide ; elle est utile chez les femmes jeunes aux seins denses. L’IRM est réservée à certaines situations.
@@ -236,6 +236,62 @@ Sources citées dans le site : Institut National du Cancer (https://www.e-cancer
 - [ ] **CHR d’Adzopé (Adzopé)** — Mammographie
 - [ ] **Mammographe mobile (PNLCa, COLCC) (Itinérant, zones rurales et éloignées)** — Camion équipé d’un mammographe et d’un échographe, mis en service en mars 2026. Demandez à votre centre de santé ses dates de passage.
 - [ ] **Urgences** — SAMU (urgences médicales) 185 · Sapeurs-pompiers (GSPM) 180 · Police 110 / 111 / 170
+
+## Microscope à cellule — chapitres 2 et 3 (src/content/cells.ts)
+
+- [ ] **Cellule épithéliale du canal — Cellule saine qui tapisse l’intérieur du canal** — Elle borde le canal galactophore, bien alignée avec ses voisines. Elle se divise seulement quand il le faut, et s’élimine quand elle est trop âgée.
+- [ ] **Cellule épithéliale du canal · Membrane** — Lisse et régulière, solidement accrochée aux cellules voisines.
+- [ ] **Cellule épithéliale du canal · Noyau** — Petit, rond, à la chromatine fine : l’ADN y est protégé.
+- [ ] **Cellule épithéliale du canal · Mitochondries** — Les « centrales énergétiques » de la cellule.
+- [ ] **Cellule myoépithéliale — La couche contractile autour du canal** — Allongée, elle entoure le canal comme une gaine. Ses fibres se contractent pour faire avancer le lait pendant l’allaitement. Avec la membrane basale, elle forme une barrière.
+- [ ] **Cellule myoépithéliale · Fibres contractiles** — Des filaments qui raccourcissent la cellule, comme un muscle.
+- [ ] **Cellule myoépithéliale · Noyau** — Allongé, dans le sens de la cellule.
+- [ ] **Cellule qui se divise — Division normale et contrôlée** — Une cellule copie son ADN puis se partage en deux cellules filles identiques. Dans un tissu sain, ce renouvellement est équilibré : autant de cellules naissent que de cellules disparaissent.
+- [ ] **Cellule qui se divise · Membrane** — Elle s’étrangle au milieu pour séparer les deux cellules.
+- [ ] **Cellule qui se divise · Noyau** — Deux noyaux : chacun reçoit une copie complète de l’ADN.
+- [ ] **Cellule mutée — L’ADN a subi une erreur** — Elle ressemble encore à une cellule normale, mais une mutation touche un gène qui contrôle la division ou la réparation de l’ADN (par exemple BRCA1 ou BRCA2). Le plus souvent, la cellule répare l’erreur ou s’élimine.
+- [ ] **Cellule mutée · Gène muté** — Une petite zone de l’ADN est altérée : le « frein » de la division fonctionne moins bien.
+- [ ] **Cellule mutée · Noyau** — Encore normal en apparence.
+- [ ] **Cellule mutée · Membrane** — Encore régulière.
+- [ ] **Cellule en surnombre — Hyperplasie : trop de cellules** — La cellule se divise un peu trop : plusieurs couches de cellules s’empilent dans le canal. Les cellules restent d’aspect presque normal. Ce n’est pas un cancer.
+- [ ] **Cellule en surnombre · Noyau** — Un peu plus gros, encore régulier.
+- [ ] **Cellule en surnombre · Membrane** — Les cellules se serrent les unes contre les autres.
+- [ ] **Cellule en surnombre · Mitochondries** — Les « centrales énergétiques » de la cellule.
+- [ ] **Cellule atypique — Atypie : la forme se dérègle** — La cellule perd sa forme régulière. Ces anomalies se voient au microscope lors d’une biopsie. Ce n’est pas encore un cancer, mais une surveillance est recommandée.
+- [ ] **Cellule atypique · Noyau** — Plus gros, plus sombre, de forme irrégulière.
+- [ ] **Cellule atypique · Nucléole** — Plus visible : la cellule fabrique beaucoup de protéines.
+- [ ] **Cellule atypique · Membrane** — Contour moins régulier.
+- [ ] **Cellule cancéreuse in situ — Cancer « sur place », dans le canal** — Elle se divise sans contrôle et remplit le canal, mais elle ne traverse pas la membrane basale. À ce stade, elle ne peut pas donner de métastases. Traité, le carcinome in situ guérit dans la très grande majorité des cas.
+- [ ] **Cellule cancéreuse in situ · Noyau** — Gros et sombre : il prend une grande place dans la cellule.
+- [ ] **Cellule cancéreuse in situ · Nucléoles** — Souvent plusieurs, bien visibles.
+- [ ] **Cellule cancéreuse in situ · Chromatine** — L’ADN forme des amas irréguliers.
+- [ ] **Cellule cancéreuse in situ · Membrane** — Irrégulière, déformée.
+- [ ] **Cellule cancéreuse infiltrante — Elle a franchi la membrane basale** — Elle s’est échappée du canal par une brèche de la membrane basale et envahit le tissu voisin. Elle émet des prolongements pour avancer entre les fibres et les cellules graisseuses.
+- [ ] **Cellule cancéreuse infiltrante · Prolongements** — Des « pieds » (pseudopodes) qui lui permettent de se déplacer.
+- [ ] **Cellule cancéreuse infiltrante · Noyau** — Gros, sombre, irrégulier.
+- [ ] **Cellule cancéreuse infiltrante · Nucléoles** — Multiples et proéminents.
+- [ ] **Cellule qui migre — Vers les vaisseaux : le risque de métastase** — Certaines cellules infiltrantes se détachent et rejoignent les vaisseaux sanguins ou lymphatiques. Elles peuvent alors s’installer ailleurs dans le corps : c’est une métastase. C’est pour cela que le dépistage précoce compte tant.
+- [ ] **Cellule qui migre · Prolongements** — Très mobiles : la cellule rampe et se faufile.
+- [ ] **Cellule qui migre · Membrane** — Elle a perdu ses attaches avec ses voisines.
+- [ ] **Cellule qui migre · Noyau** — Gros et irrégulier.
+- [ ] **Cellule du lobule — Elle tapisse les acini, où le lait est produit** — Le lobule est formé de petits sacs, les acini. Leurs cellules fabriquent le lait pendant l’allaitement. Au repos, elles forment une couche régulière autour d’une cavité.
+- [ ] **Cellule du lobule · Membrane** — Régulière, accrochée aux voisines par une protéine « colle », l’E-cadhérine.
+- [ ] **Cellule du lobule · Noyau** — Petit et rond.
+- [ ] **Cellule du lobule · Mitochondries** — Les « centrales énergétiques » de la cellule.
+- [ ] **Cellule cancéreuse lobulaire — Petite, ronde, et sans « colle »** — Elle a perdu l’E-cadhérine, la protéine qui colle les cellules entre elles. Les cellules se détachent et s’infiltrent une par une, « en file indienne ». Ce cancer forme rarement une boule nette, il est parfois plus difficile à repérer.
+- [ ] **Cellule cancéreuse lobulaire · E-cadhérine perdue** — Plus d’attaches : la cellule reste isolée.
+- [ ] **Cellule cancéreuse lobulaire · Noyau** — Petit, rond et assez régulier : différent du cancer canalaire.
+- [ ] **Cellule cancéreuse lobulaire · Membrane** — Ronde, lisse.
+- [ ] **Adipocyte (cellule graisseuse) — Le tissu qui donne son volume au sein** — Presque toute la cellule est occupée par une grosse goutte de graisse. Le noyau est repoussé et aplati contre la membrane. Avec l’âge, la graisse remplace une partie de la glande.
+- [ ] **Adipocyte (cellule graisseuse) · Goutte de graisse** — Une réserve d’énergie qui occupe presque toute la cellule.
+- [ ] **Adipocyte (cellule graisseuse) · Noyau** — Aplati sur le bord.
+- [ ] **Vaisseau sanguin — Néo-angiogenèse : la tumeur se nourrit** — La tumeur envoie des signaux qui font pousser de nouveaux vaisseaux vers elle. Ils lui apportent oxygène et nutriments, et peuvent servir de chemin aux cellules qui migrent. Certains traitements bloquent ce phénomène.
+- [ ] **Vaisseau sanguin · Globules rouges** — Ils transportent l’oxygène.
+- [ ] **Vaisseau sanguin · Paroi** — Une fine couche de cellules endothéliales.
+- [ ] **Cellule tumorale et ses récepteurs — Ce qui guide le choix du traitement** — Le laboratoire recherche des récepteurs sur les cellules de la tumeur. Les récepteurs hormonaux (RE, RP) indiquent qu’une hormonothérapie peut agir. Beaucoup de HER2 en surface oriente vers une thérapie ciblée anti-HER2. Sans aucun des trois, on parle de cancer « triple négatif ».
+- [ ] **Cellule tumorale et ses récepteurs · HER2** — Récepteurs à la surface de la membrane.
+- [ ] **Cellule tumorale et ses récepteurs · RE / RP** — Récepteurs aux hormones, dans le noyau.
+- [ ] **Cellule tumorale et ses récepteurs · Noyau** — Gros, typique d’une cellule cancéreuse.
 
 ## Voix off — script documentaire (src/content/narration.ts)
 
