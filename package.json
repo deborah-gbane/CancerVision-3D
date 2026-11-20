@@ -1,0 +1,28 @@
+{
+  "name": "cancervision-3d",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "export:contenu": "node scripts/export-content.ts",
+    "voix:script": "node scripts/voice.ts script",
+    "voix:manifest": "node scripts/voice.ts manifest",
+    "voix:elevenlabs": "node scripts/voice.ts elevenlabs"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.65.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.11.0",
+    "@mediapipe/tasks-vision": "^1.2.2",
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  }
+}

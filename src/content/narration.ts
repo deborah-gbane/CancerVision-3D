@@ -1,0 +1,109 @@
+/**
+ * Script de la voix off — ton documentaire scientifique, posé et bienveillant.
+ * La voix ne lit pas l'interface : elle raconte et explique ce que l'on regarde.
+ * Chaque texte est découpé en phrases, lues avec de courtes pauses.
+ */
+import type { LayerId } from './layers'
+import type { CancerTypeId, ReceptorProfile } from './types'
+import type { SignId } from './chapters58'
+
+export const NARRATION = {
+  intro:
+    'Sous la peau, le sein abrite une architecture d’une grande finesse. Le scanner révèle d’abord le torse, la cage thoracique, puis la glande elle-même. Approchons-nous.',
+
+  layers: {
+    L1: 'Voici la peau, l’enveloppe du sein. Au centre, l’aréole, plus pigmentée, est parsemée de petites glandes qui la protègent. Le mamelon rassemble les orifices par lesquels le lait est conduit vers l’extérieur.',
+    L2: 'Sous la peau, le tissu adipeux. Ces lobules de graisse, souples et translucides, donnent au sein l’essentiel de son volume. Avec les années, ils remplacent peu à peu une partie de la glande.',
+    L3: 'Ces fins filaments blancs sont les ligaments de Cooper. Tendus entre la glande et la peau, ils soutiennent le sein comme des haubans. Lorsqu’une tumeur les tire, la peau peut se creuser : c’est un signe à connaître.',
+    L4: 'Nous voici au cœur de la glande. Une quinzaine de lobes, chacun formé de grappes de lobules, minuscules sacs où le lait est produit. C’est ici que naissent les cancers dits lobulaires.',
+    L5: 'Les canaux galactophores forment un arbre ramifié. Depuis les lobules, ils convergent vers le mamelon. Leurs parois sont tapissées de cellules dont la plupart des cancers du sein sont issus.',
+    L6: 'En vert, le réseau lymphatique. La lymphe circule vers les ganglions de l’aisselle, de petits filtres du système immunitaire. Ce sont les premiers relais qu’un cancer peut atteindre, c’est pourquoi on les examine avec attention.',
+    L7: 'Les artères, en rouge, apportent l’oxygène et les nutriments. Les veines, en bleu, les ramènent vers le cœur. Une tumeur saura détourner ce réseau à son profit.',
+    L8: 'Tout au fond, le muscle grand pectoral, posé sur les côtes. Le sein ne contient pas de muscle : il repose simplement sur cette paroi, qui protège le cœur et les poumons.',
+  } satisfies Record<LayerId, string>,
+
+  formation: [
+    '',
+    'Plongeons à l’échelle de la cellule. Dans ce canal, les cellules épithéliales sont sagement alignées sur une seule couche. Chaque naissance est compensée par une disparition : l’équilibre est parfait.',
+    'Au cœur du noyau, l’ADN porte les instructions de la cellule. Une erreur survient, ici sur un gène de réparation. Elle peut être héritée, ou acquise au fil du temps, sous l’effet de l’âge, des hormones ou de l’environnement.',
+    'La cellule mutée a perdu son frein. Elle se divise, encore et encore. Ses descendantes s’empilent, mais elles gardent, pour l’instant, une apparence presque normale.',
+    'Peu à peu, l’ordre se défait. Les cellules prennent des formes variées, leurs noyaux grossissent et s’assombrissent. Au microscope, le pathologiste parle d’atypie.',
+    'Le canal est désormais rempli de cellules anormales. Mais regardez la membrane dorée : elle tient bon. Le cancer reste confiné, in situ. À ce stade, il se soigne très bien.',
+    'La membrane cède. Par cette brèche, des cellules s’échappent et colonisent le tissu voisin. Le cancer devient infiltrant.',
+    'Pour grandir, la tumeur a besoin d’oxygène. Elle émet des signaux chimiques, et de nouveaux vaisseaux poussent vers elle, comme attirés. Ils la nourrissent, mais lui ouvrent aussi une route.',
+    'Certaines cellules empruntent ces routes. Par la lymphe, elles atteignent d’abord les ganglions de l’aisselle. Par le sang, elles peuvent gagner les os, les poumons, le foie ou le cerveau. C’est pour arrêter le cancer bien avant ce stade que le dépistage existe.',
+  ],
+
+  types: {
+    ccis: 'Dans le carcinome canalaire in situ, les cellules anormales remplissent le canal sans jamais franchir sa membrane. Souvent repéré par de fines calcifications à la mammographie, il se guérit dans la grande majorité des cas.',
+    cci: 'Le carcinome canalaire infiltrant est la forme la plus fréquente. Les cellules ont traversé la membrane et forment une masse compacte, aux contours irréguliers, qui attire ses propres vaisseaux.',
+    cli: 'Le carcinome lobulaire naît dans les lobules. Ses cellules ont perdu la protéine qui les tient ensemble : elles se faufilent une à une, en file indienne, entre les fibres du tissu. Discret, il forme rarement une boule nette.',
+    inflam: 'Plus rare, le cancer inflammatoire bloque les petits vaisseaux lymphatiques de la peau. Le sein devient rouge, chaud et gonflé, la peau prend l’aspect d’une écorce d’orange. Il évolue vite et doit faire consulter sans attendre.',
+    tn: 'Le cancer triple négatif se définit par ce qui lui manque. Ni récepteurs aux hormones, ni excès de la protéine HER2. Les traitements qui ciblent ces récepteurs sont donc inefficaces, et d’autres approches sont utilisées.',
+  } satisfies Record<CancerTypeId, string>,
+
+  profiles: {
+    luminal: 'Ici, le noyau est riche en récepteurs aux hormones, en cyan et en vert. Ce cancer est sensible à l’hormonothérapie.',
+    her2: 'La membrane se hérisse d’antennes dorées : ce sont les récepteurs HER2, en excès. Ils accélèrent la croissance, mais offrent aussi une cible aux traitements.',
+    tn: 'Aucun récepteur, ni sur la membrane, ni dans le noyau. C’est le profil triple négatif.',
+  } satisfies Record<ReceptorProfile, string>,
+
+  stages: [
+    'Stade zéro. Les cellules anormales restent dans le canal. Aucun ganglion, aucune métastase.',
+    'Stade un. Une petite tumeur infiltrante, de moins de deux centimètres, et des ganglions encore sains.',
+    'Stade deux. La tumeur grandit, ou quelques ganglions de l’aisselle sont touchés. Voyez-les passer du vert au rouge.',
+    'Stade trois. Le cancer est localement avancé : plusieurs ganglions sont atteints, parfois jusqu’au-dessus de la clavicule, ou la tumeur gagne la peau.',
+    'Stade quatre. Des cellules se sont installées à distance, dans les os, les poumons, le foie ou le cerveau. Aujourd’hui, des traitements permettent de contrôler la maladie, souvent pendant des années.',
+  ],
+
+  compare:
+    'Face à face, deux seins. À droite de la personne, un sein sain : une glande souple, des contours réguliers, une peau lisse. À sa gauche, un sein atteint : une masse dure et irrégulière, des ganglions gonflés sous le bras, et une peau qui commence à se creuser.',
+
+  signs: {
+    lump: 'Le signe le plus fréquent : une boule, souvent indolore, que l’on sent sous les doigts. La plupart sont bénignes, mais toute boule nouvelle doit être examinée.',
+    dimple: 'Observez cette petite dépression de la peau. La tumeur tire sur les ligaments de Cooper, et la surface se creuse, surtout bras levés.',
+    nipple: 'Le mamelon se rétracte, comme aspiré vers l’intérieur. S’il ne l’était pas auparavant, ce changement mérite une consultation.',
+    discharge: 'Un écoulement apparaît au mamelon, spontanément, d’un seul côté. Clair ou teinté de sang, il doit être signalé à un médecin.',
+    orange: 'La peau s’épaissit et se creuse de petits pores, comme une écorce d’orange. C’est le signe que les vaisseaux lymphatiques de la peau sont gênés.',
+    redness: 'Une rougeur étendue, une chaleur, un sein qui gonfle en quelques semaines. Si cela ne passe pas rapidement, il faut consulter vite.',
+    node: 'Sous le bras, un ganglion devenu dur et persistant. C’est parfois le premier signe perçu.',
+    shape: 'Le contour du sein se modifie, une asymétrie nouvelle apparaît. Connaître ses seins permet de repérer ce type de changement.',
+  } satisfies Record<SignId, string>,
+
+  prevention: {
+    palpation:
+      'L’autopalpation se fait avec la pulpe de trois doigts, par petits cercles, en appuyant d’abord doucement, puis plus fermement. On suit toujours le même chemin, pour n’oublier aucune zone, jusqu’à l’aisselle.',
+    interactive:
+      'À vous. Avec votre main devant la caméra, ou avec la souris, parcourez le sein comme pour le palper. Les zones examinées s’illuminent. Une anomalie est peut-être cachée quelque part.',
+    lumpFound:
+      'Ici, sous vos doigts, une zone plus ferme. Dans la réalité, une boule qui persiste doit toujours être montrée à un médecin. Le plus souvent, elle n’est pas grave.',
+    coverageDone: 'Tout le sein a été examiné. C’est ce parcours complet, répété régulièrement, qui permet de connaître ses seins.',
+    mammo:
+      'Pour la mammographie, le sein est comprimé quelques secondes entre deux plaques. Les tissus s’étalent, la dose de rayons diminue. Sur l’image, la graisse apparaît sombre, la glande plus claire, et une anomalie ressort en blanc.',
+    echo: 'L’échographie écoute le sein. La sonde émet des ultrasons et recueille leurs échos. La graisse apparaît sombre, traversée de fines cloisons claires, la glande plus lumineuse. Une masse suspecte se dessine souvent en noir, aux contours irréguliers, avec une ombre portée derrière elle.',
+    whereCI: 'En Côte d’Ivoire, le cancer du sein est le premier cancer de la femme, et il est encore trop souvent découvert tard. Les CHU d’Abidjan, l’Institut national de santé publique et plusieurs centres hospitaliers régionaux disposent d’un mammographe, et un camion de mammographie parcourt les zones rurales. En octobre, de nombreux dépistages gratuits sont organisés. N’attendez pas : à partir de vingt-cinq ans, une consultation chaque année.',
+    whereFR: 'En France, de cinquante à soixante-quatorze ans, une invitation arrive par courrier tous les deux ans. La mammographie est alors prise en charge à cent pour cent, chez le radiologue agréé de votre choix.',
+    risk: 'Certains facteurs ne se choisissent pas : l’âge, l’hérédité. D’autres sont entre nos mains. Bouger chaque jour, limiter l’alcool, ne pas fumer, garder un poids stable : autant de gestes qui réduisent le risque.',
+    screening:
+      'Dès vingt-cinq ans, un examen des seins par un professionnel, chaque année. De cinquante à soixante-quatorze ans, une mammographie tous les deux ans, dans le cadre du dépistage organisé. Et, à tout âge, un changement inhabituel justifie de consulter.',
+  },
+
+  morph: {
+    young: 'À trente ans, la glande occupe une grande place. Ce sein est dit dense : sur une mammographie, la glande apparaît blanche, comme le ferait une anomalie, ce qui rend la lecture plus délicate.',
+    senior: 'Avec les années, et surtout après la ménopause, la graisse remplace une grande partie de la glande. Le sein devient moins dense, et la mammographie plus facile à interpréter.',
+  },
+
+  care: {
+    consult: 'Tout commence souvent par une consultation. Un signe a été remarqué, ou une mammographie de dépistage a montré une image inhabituelle. Le médecin examine, puis oriente vers des examens complémentaires.',
+    imaging: 'Mammographie, échographie, parfois IRM. Chaque technique apporte un éclairage différent, pour préciser la taille, la forme et la position exacte de l’anomalie.',
+    biopsy: 'La biopsie est l’étape décisive. Guidée par l’échographie, sous anesthésie locale, une fine aiguille prélève quelques fragments. Leur analyse au microscope dira s’il s’agit, ou non, d’un cancer. Bien souvent, la réponse est rassurante.',
+    rcp: 'Si le diagnostic est confirmé, il est annoncé lors d’une consultation dédiée, avec le temps nécessaire. Puis une équipe de spécialistes se réunit pour construire, ensemble, le traitement le mieux adapté à chaque personne.',
+    surgery: 'Le plus souvent, le chirurgien retire uniquement la tumeur, entourée d’une marge de tissu sain, et le sein est conservé. Le ganglion sentinelle, premier relais lymphatique, est repéré, retiré et analysé.',
+    radio: 'Après une chirurgie conservatrice, la radiothérapie vient compléter le traitement. Des faisceaux précis visent le sein, pour détruire les cellules qui pourraient subsister. Les séances sont brèves et indolores.',
+    treatments: 'Selon le profil biologique de la tumeur, des traitements agissent dans tout l’organisme : hormonothérapie, chimiothérapie, thérapies ciblées ou immunothérapie. Ils réduisent le risque de récidive.',
+    followup: 'Vient ensuite le temps du suivi, avec des consultations et des mammographies régulières. Une reconstruction est possible, et des soins de support accompagnent le corps comme l’esprit. Aujourd’hui, la grande majorité des cancers du sein détectés tôt se guérissent.',
+  },
+
+  zoomHint: 'Approchez-vous d’une structure : je vous la présenterai.',
+  outro: 'Le cancer du sein se soigne d’autant mieux qu’il est découvert tôt. Connaître ses seins, consulter au moindre doute, et participer au dépistage : trois gestes simples qui sauvent des vies.',
+}
