@@ -14,7 +14,7 @@ export const COMPARE_ROWS: [string, string, string][] = [
 ]
 
 /* ---------- 6. Signes d'alerte ---------- */
-export type SignId = 'lump' | 'dimple' | 'nipple' | 'discharge' | 'orange' | 'redness' | 'node' | 'shape'
+export type SignId = 'lump' | 'dimple' | 'nipple' | 'discharge' | 'orange' | 'redness' | 'node' | 'shape' | 'wound'
 export interface WarningSign {
   id: SignId
   icon: string
@@ -27,12 +27,13 @@ export const SIGNS: WarningSign[] = [
   { id: 'nipple', icon: '◎', title: 'Un mamelon qui se rétracte', text: 'Un mamelon qui rentre vers l’intérieur ou change de direction, alors qu’il ne l’était pas auparavant.' },
   { id: 'discharge', icon: '💧', title: 'Un écoulement du mamelon', text: 'Un écoulement spontané, d’un seul côté, clair ou teinté de sang, en dehors de l’allaitement.' },
   { id: 'orange', icon: '⁘', title: 'Une peau d’orange', text: 'La peau s’épaissit et se creuse de petits pores, comme une écorce d’orange.' },
-  { id: 'redness', icon: '♨', title: 'Une rougeur, un sein chaud et gonflé', text: 'Une rougeur étendue et une chaleur qui ne passent pas rapidement doivent faire consulter vite (forme inflammatoire possible).' },
+  { id: 'redness', icon: '♨', title: 'Un sein chaud, gonflé, rouge ou violacé', text: 'Une zone étendue, chaude, qui ne passe pas rapidement doit faire consulter vite (forme inflammatoire possible). Sur une peau noire, elle paraît souvent violacée ou plus foncée que le reste, pas rouge : fiez-vous aussi à la chaleur, au gonflement et à la comparaison avec l’autre sein.' },
   { id: 'node', icon: '⬤', title: 'Un ganglion sous le bras', text: 'Une petite boule dure et persistante dans l’aisselle ou au-dessus de la clavicule.' },
   { id: 'shape', icon: '◐', title: 'Un changement de forme ou de taille', text: 'Un sein qui change de volume ou de contour, une asymétrie nouvelle.' },
+  { id: 'wound', icon: '✚', title: 'Une plaie ou des croûtes', text: 'Une plaie du sein qui ne guérit pas, des croûtes ou un eczéma du mamelon, d’un seul côté. C’est parfois la maladie de Paget du mamelon.' },
 ]
 export const SIGNS_NOTE =
-  'La plupart de ces signes ont une cause bénigne (kyste, infection, variation hormonale). Mais tout changement doit être montré à un médecin, sans attendre le prochain rendez-vous.'
+  'La plupart de ces signes ont une cause bénigne (kyste, infection, variation hormonale). Mais tout changement doit être montré à un médecin, sans attendre le prochain rendez-vous. Pendant la grossesse et l’allaitement aussi : une boule qui persiste ou un sein rouge et chaud qui ne s’améliore pas vite avec le traitement doit être examiné.'
 
 /* ---------- 7. Prévention et dépistage ---------- */
 export type PalpationPattern = 'circular' | 'vertical' | 'radial'

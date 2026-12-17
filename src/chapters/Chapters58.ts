@@ -6,7 +6,7 @@ import * as THREE from 'three'
 import gsap from 'gsap'
 import type { Chapter, ChapterDeps, SkinRequest, TumorRequest } from './Chapter'
 import { SHOTS, type Shot } from '../core/CameraDirector'
-import { Discharge, SkinDeformer } from '../scenes/WarningSigns'
+import { Crust, Discharge, SkinDeformer } from '../scenes/WarningSigns'
 import { Mammograph, PalpationHand, Ultrasound } from '../scenes/Prevention3D'
 import { ComparePanel, PreventionPanel, QuizPanel, SignsPanel, type PreventionTab } from '../ui/ChapterPanels'
 import { QUIZ, SIGNS, type SignId } from '../content/chapters58'
@@ -76,13 +76,14 @@ export class Compare implements Chapter {
 /* 6. Signes d'alerte                                                  */
 /* ================================================================== */
 type SignParams = Record<SignId, number>
-const ZERO_SIGNS: SignParams = { lump: 0, dimple: 0, nipple: 0, discharge: 0, orange: 0, redness: 0, node: 0, shape: 0 }
+const ZERO_SIGNS: SignParams = { lump: 0, dimple: 0, nipple: 0, discharge: 0, orange: 0, redness: 0, node: 0, shape: 0, wound: 0 }
 
 export class Signs implements Chapter {
   active = false
   index = 0
   readonly p: SignParams = { ...ZERO_SIGNS }
   private readonly discharge: Discharge
+  private readonly crust: Crust
   private readonly d: ChapterDeps
   readonly panel: SignsPanel
 
@@ -91,6 +92,7 @@ export class Signs implements Chapter {
     this.panel = new SignsPanel(d.ui)
     this.panel.onPick = (i) => this.go(i)
     this.discharge = new Discharge(d.world.layers)
+    this.crust = new Crust(d.world.layers)
     const ws = d.world.scene
     const n = F.normal
     d.tags.add(ws, d.stageTumor.anchors.tumor, 'Masse dure, indolore', [600], '#FF2E4D')
@@ -101,6 +103,7 @@ export class Signs implements Chapter {
     d.tags.add(ws, breastPolar(0.35, -2.2, 1.02), 'Rougeur étendue, chaleur', [605], '#FF2E4D', -1)
     d.tags.add(ws, d.stageTumor.anchors.axilla, 'Ganglion dur sous le bras', [606], '#FF2E4D')
     d.tags.add(ws, breastPolar(Math.hypot(SkinDeformer.BULGE.u, SkinDeformer.BULGE.v), Math.atan2(SkinDeformer.BULGE.v, SkinDeformer.BULGE.u), 1.02), 'Contour modifié', [607], '#FFB0A0')
+    d.tags.add(ws, breastPolar(0.15, 0.5, 1.02), 'Croûtes, plaie qui ne guérit pas', [608], '#FF2E4D')
   }
 
   private shot(id: SignId): Shot {
@@ -109,6 +112,10 @@ export class Signs implements Chapter {
     if (id === 'nipple' || id === 'discharge') {
       const t = breastPolar(0, 0, 1)
       return { position: t.clone().addScaledVector(F.tangent, 2.4).addScaledVector(F.normal, 2).add(new THREE.Vector3(0, -0.2, 0)), target: t }
+    }
+    if (id === 'wound') {
+      const t = breastPolar(0, 0, 1)
+      return { position: t.clone().addScaledVector(F.normal, 2.3).addScaledVector(F.tangent, 0.5), target: t }
     }
     if (id === 'dimple') {
       const t = SkinDeformer.dimplePoint()
@@ -139,6 +146,7 @@ export class Signs implements Chapter {
     Object.assign(this.p, ZERO_SIGNS)
     this.d.deformer.update({ dimple: 0, nipple: 0, shape: 0 })
     this.discharge.update(0, 0)
+    this.crust.update(0)
     this.panel.setVisible(false)
     gsap.to(this.d.world.layers, { innerReveal: 1, duration: 1 })
     await this.d.director.flyTo(SHOTS.breast(), 1.4)
@@ -156,6 +164,7 @@ export class Signs implements Chapter {
     if (!this.active) return
     this.d.deformer.update({ dimple: this.p.dimple, nipple: this.p.nipple, shape: this.p.shape })
     this.discharge.update(this.p.discharge, time)
+    this.crust.update(this.p.wound)
   }
 
   tagStep() {

@@ -2,12 +2,14 @@
  * Chapitre 6 — signes visibles sur la peau du sein détaillé
  *  - SkinDeformer : fossette (rétraction cutanée), mamelon rétracté,
  *    voussure (changement de forme) par déformation des sommets de L1
+ *  - Crust       : croûtes et plaie du mamelon (maladie de Paget)
  *  - Discharge   : gouttelettes qui perlent du mamelon et glissent sur la peau
  * La géométrie d'origine est conservée et restaurée à zéro.
  */
 import * as THREE from 'three'
 import type { LayerSystem } from '../anatomy/LayerSystem'
 import { BREAST, LEFT_BREAST, breastPolar } from '../anatomy/torsoMath'
+import { createRng } from '../utils/random'
 
 export interface DeformParams {
   dimple: number
@@ -70,6 +72,57 @@ export class SkinDeformer {
   /** Point de la fossette à la surface (ancre d'étiquette). */
   static dimplePoint() {
     return breastPolar(Math.hypot(SkinDeformer.DIMPLE.u, SkinDeformer.DIMPLE.v), Math.atan2(SkinDeformer.DIMPLE.v, SkinDeformer.DIMPLE.u), 1)
+  }
+}
+
+/** Plaque de croûtes sur l'aréole, d'un seul côté, aux bords nets. */
+export class Crust {
+  private readonly mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>
+
+  constructor(layers: LayerSystem) {
+    const R = 0.17
+    const rings = new THREE.RingGeometry(0.001, 1, 64, 14)
+    const pos = rings.attributes.position as THREE.BufferAttribute
+    const p = new THREE.Vector3()
+    for (let i = 0; i < pos.count; i++) {
+      const r = Math.hypot(pos.getX(i), pos.getY(i)) * R
+      breastPolar(r, Math.atan2(pos.getY(i), pos.getX(i)), 1, p)
+      const lift = 0.012 + (r < 0.05 ? 0.062 * Math.pow(1 - (r / 0.05) ** 2, 0.55) : 0)
+      p.addScaledVector(LEFT_BREAST.normal, lift)
+      pos.setXYZ(i, p.x, p.y, p.z)
+    }
+    rings.computeVertexNormals()
+    const c = document.createElement('canvas')
+    c.width = c.height = 512
+    const g = c.getContext('2d')!
+    const rng = createRng(77)
+    const blob = (x: number, y: number, r: number, color: string) => {
+      const gr = g.createRadialGradient(x, y, r * 0.5, x, y, r)
+      gr.addColorStop(0, color)
+      gr.addColorStop(1, color.replace(/[\d.]+\)$/, '0)'))
+      g.fillStyle = gr
+      g.fillRect(x - r, y - r, r * 2, r * 2)
+    }
+    const spot = (max: number) => {
+      const a = rng.range(0, Math.PI * 2)
+      const r = Math.sqrt(rng.range(0, 1)) * max
+      return [256 + Math.cos(a) * r, 256 + Math.sin(a) * r * 0.85] as const
+    }
+    for (let i = 0; i < 70; i++) blob(...spot(165), rng.range(22, 46), 'rgba(140,42,44,0.55)') // peau à vif
+    for (let i = 0; i < 150; i++) blob(...spot(160), rng.range(5, 17), `rgba(${rng.range(175, 225) | 0},${rng.range(130, 165) | 0},${rng.range(70, 105) | 0},0.85)`) // croûtes
+    for (let i = 0; i < 40; i++) blob(...spot(150), rng.range(3, 8), 'rgba(70,16,20,0.9)')
+    const map = new THREE.CanvasTexture(c)
+    map.colorSpace = THREE.SRGBColorSpace
+    const mat = new THREE.MeshStandardMaterial({ map, bumpMap: map, bumpScale: 2, roughness: 0.75, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })
+    this.mesh = new THREE.Mesh(rings, mat)
+    this.mesh.renderOrder = 9
+    this.mesh.visible = false
+    layers.byId.L1.group.add(this.mesh) // suit la peau
+  }
+
+  update(v: number) {
+    this.mesh.visible = v > 0.01
+    this.mesh.material.opacity = v
   }
 }
 

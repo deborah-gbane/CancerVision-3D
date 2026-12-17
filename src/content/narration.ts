@@ -65,9 +65,10 @@ export const NARRATION = {
     nipple: 'Le mamelon se rétracte, comme aspiré vers l’intérieur. S’il ne l’était pas auparavant, ce changement mérite une consultation.',
     discharge: 'Un écoulement apparaît au mamelon, spontanément, d’un seul côté. Clair ou teinté de sang, il doit être signalé à un médecin.',
     orange: 'La peau s’épaissit et se creuse de petits pores, comme une écorce d’orange. C’est le signe que les vaisseaux lymphatiques de la peau sont gênés.',
-    redness: 'Une rougeur étendue, une chaleur, un sein qui gonfle en quelques semaines. Si cela ne passe pas rapidement, il faut consulter vite.',
+    redness: 'Un sein chaud, qui gonfle en quelques semaines, avec une zone rouge. Sur une peau noire, elle paraît plutôt violacée ou plus foncée. Si cela ne passe pas rapidement, il faut consulter vite.',
     node: 'Sous le bras, un ganglion devenu dur et persistant. C’est parfois le premier signe perçu.',
     shape: 'Le contour du sein se modifie, une asymétrie nouvelle apparaît. Connaître ses seins permet de repérer ce type de changement.',
+    wound: 'Une plaie qui ne guérit pas, des croûtes ou un eczéma sur le mamelon, d’un seul côté. Ce n’est pas toujours un simple problème de peau : il faut le montrer rapidement à un médecin.',
   } satisfies Record<SignId, string>,
 
   prevention: {
@@ -98,7 +99,7 @@ export const NARRATION = {
   care: {
     consult: 'Tout commence souvent par une consultation. Un signe a été remarqué, ou une mammographie de dépistage a montré une image inhabituelle. Le médecin examine, puis oriente vers des examens complémentaires.',
     imaging: 'Mammographie, échographie, parfois IRM. Chaque technique apporte un éclairage différent, pour préciser la taille, la forme et la position exacte de l’anomalie.',
-    biopsy: 'La biopsie est l’étape décisive. Guidée par l’échographie, sous anesthésie locale, une fine aiguille prélève quelques fragments. Leur analyse au microscope dira s’il s’agit, ou non, d’un cancer. Bien souvent, la réponse est rassurante.',
+    biopsy: 'La biopsie est l’étape décisive. Guidée par l’échographie, sous anesthésie locale, une aiguille spéciale prélève quelques fragments. Leur analyse au microscope dira s’il s’agit, ou non, d’un cancer. Bien souvent, la réponse est rassurante.',
     rcp: 'Si le diagnostic est confirmé, il est annoncé lors d’une consultation dédiée, avec le temps nécessaire. Puis une équipe de spécialistes se réunit pour construire, ensemble, le traitement le mieux adapté à chaque personne.',
     surgery: 'Le plus souvent, le chirurgien retire uniquement la tumeur, entourée d’une marge de tissu sain, et le sein est conservé. Le ganglion sentinelle, premier relais lymphatique, est repéré, retiré et analysé.',
     radio: 'Après une chirurgie conservatrice, la radiothérapie vient compléter le traitement. Des faisceaux précis visent le sein, pour détruire les cellules qui pourraient subsister. Les séances sont brèves et indolores.',

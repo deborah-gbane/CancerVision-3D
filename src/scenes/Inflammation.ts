@@ -31,6 +31,8 @@ export class Inflammation {
   readonly redness: THREE.Texture
   private readonly lymphMat: THREE.MeshStandardMaterial
   private readonly emboli: THREE.MeshBasicMaterial
+  /** peau foncée : la zone atteinte paraît violacée et plus sombre, pas rouge vif */
+  dark = true
   private level = 0
   private signature = ''
 
@@ -109,10 +111,12 @@ export class Inflammation {
     const skin = this.skin
     const pulse = 0.5 + 0.5 * Math.sin(time * 2.2)
     if (v > 0.001 || red > 0.001) {
-      skin.emissive.set('#ff3b2f')
+      // la texture est rouge : beaucoup de bleu pour obtenir du violet
+      if (this.dark) skin.emissive.setRGB(0.3, 0.02, 4)
+      else skin.emissive.set('#ff3b2f')
       skin.emissiveMap = this.redness
-      skin.emissiveIntensity = red * (0.55 + 0.15 * pulse) // chaleur : légère pulsation
-      skin.color.copy(this.original.color).lerp(new THREE.Color('#ffb0a0'), red * 0.6)
+      skin.emissiveIntensity = red * (this.dark ? 0.3 + 0.06 * pulse : 0.55 + 0.15 * pulse) // chaleur : légère pulsation
+      skin.color.copy(this.original.color).lerp(new THREE.Color(this.dark ? '#7a4a72' : '#ffb0a0'), red * 0.6)
       skin.bumpMap = v > 0.3 ? this.orangePeel : this.original.bump
       skin.bumpScale = v > 0.3 ? 1.6 * v : this.original.bumpScale
     } else {

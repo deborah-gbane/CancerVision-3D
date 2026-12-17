@@ -6,6 +6,7 @@
  *   deux mains qui s'écartent → vue éclatée (écartement proportionnel)
  *   poing fermé (maintenu)   → pause / reprise
  *   index pointé             → pointeur 3D ; immobile 1,2 s sur une structure → sélection
+ *   index pointé puis plié vers le pouce → clic sur ce qui était visé
  *   swipe gauche / droite    → étape (ou chapitre) suivante / précédente
  *
  * Robustesse :
@@ -15,8 +16,8 @@
  *    pendant lequel la rotation est suspendue pour ne pas « tirer » le modèle ;
  *  - délais de grâce (cooldown) après pause et swipe.
  */
-import { OneEuroFilter, OneEuroFilter2D } from './OneEuroFilter'
-import { classifyPose, isSnapReady, isSnapReleased, palmCenter, type Pose } from './poses'
+import { OneEuroFilter, OneEuroFilter2D } from './OneEuroFilter.ts'
+import { classifyPose, isSnapReady, isSnapReleased, palmCenter, type Pose } from './poses.ts'
 import type { HandFrame } from './HandTracker'
 
 export interface GestureActions {
@@ -76,7 +77,10 @@ export class GestureController {
   private palpating = false
   /** clic « dans l'air » : pointer puis pincer rapidement */
   private lastPointT = -1
-  private lastPointKey: string | null = null
+  /** visées des dernières 0,4 s : en se pliant, l'index descend et quitte la cible, on clique donc là où il visait avant */
+  private aims: { ndc: { x: number; y: number }; key: string | null }[] = []
+  private aimTimes: number[] = []
+  private tapping = false
   private tapLabelUntil = 0
   private closeArmed = true
   private closeCooldown = 0
@@ -114,7 +118,9 @@ export class GestureController {
     this.spread.reset()
     this.last = null
     this.history = []
-    this.pointing = false
+    this.pointing = this.tapping = false
+    this.aims = []
+    this.aimTimes = []
     this.a.point(null)
     this.dwellTarget = null
   }
@@ -190,7 +196,9 @@ export class GestureController {
 
     /* ---------- une main ---------- */
     const lm = f.hands[0].landmarks
-    const raw = classifyPose(lm, this.pose === 'pinch')
+    let raw = classifyPose(lm, this.pose === 'pinch')
+    // les autres doigts sont déjà repliés : un index qui se plie ressemble à un poing. Juste après une visée, c'est un clic.
+    if (raw === 'fist' && (this.tapping || this.aimed(t))) raw = 'pinch'
     this.debounce(raw, t)
     const pose = this.pose
 
@@ -231,9 +239,13 @@ export class GestureController {
       }
       case 'pinch': {
         // pincement juste après avoir visé un bouton = clic
-        if (t - this.poseSince < 0.05 && this.lastPointKey && t - this.lastPointT < 0.6) {
-          this.lastPointKey = null
+        const aim = t - this.poseSince < 0.05 ? this.aimed(t) : null
+        if (aim) {
+          this.aims = []
+          this.aimTimes = []
+          this.tapping = true
           this.tapLabelUntil = t + 0.7
+          this.a.point(aim) // revient sur la cible visée
           this.a.select()
         }
         const mid = { x: (lm[4].x + lm[8].x) / 2, y: (lm[4].y + lm[8].y) / 2 }
@@ -241,7 +253,7 @@ export class GestureController {
         if (this.last) {
           const dy = p.y - this.last.y
           // main qui monte (dy < 0) → on se rapproche
-          if (Math.abs(dy) < 0.05) this.a.zoom(Math.exp(dy * 3.2 * this.sensitivity))
+          if (!this.tapping && Math.abs(dy) < 0.05) this.a.zoom(Math.exp(dy * 3.2 * this.sensitivity))
         }
         this.last = { ...p }
         this.leavePointing()
@@ -261,14 +273,21 @@ export class GestureController {
       }
       case 'point': {
         this.last = null
+        if (raw !== 'point') break // l'index se plie : on garde la dernière visée
         const p = this.tip.filter(lm[8].x, lm[8].y, t)
         const m = this.mapPoint ? this.mapPoint(p.x, p.y) : { x: 0.5 + (p.x - 0.5) * 1.45, y: 0.5 + (p.y - 0.5) * 1.45 }
         const sx = Math.min(1, Math.max(0, m.x))
         const sy = Math.min(1, Math.max(0, m.y))
         this.pointing = true
-        this.a.point({ x: sx * 2 - 1, y: -(sy * 2 - 1) })
+        const ndc = { x: sx * 2 - 1, y: -(sy * 2 - 1) }
+        this.a.point(ndc)
         this.lastPointT = t
-        this.lastPointKey = this.a.getHovered()
+        this.aims.push({ ndc, key: this.a.getHovered() })
+        this.aimTimes.push(t)
+        while (t - this.aimTimes[0] > 0.4) {
+          this.aims.shift()
+          this.aimTimes.shift()
+        }
         status = { label: 'point', cursor: { x: sx, y: sy }, dwell: this.updateDwell(t) }
         break
       }
@@ -276,6 +295,7 @@ export class GestureController {
         this.last = null
         this.leavePointing()
     }
+    if (pose !== 'pinch') this.tapping = false
     if (pose !== 'fist') this.pauseArmed = true
     if (pose !== 'peace') this.closeArmed = true
     if (t < this.tapLabelUntil) status.label = 'tap'
@@ -285,6 +305,15 @@ export class GestureController {
   }
 
   /* ---------------------------------------------------------------- */
+  /** Cible la plus longtemps visée dans les dernières 0,4 s (null : rien de visé, ou visée trop ancienne). */
+  private aimed(t: number) {
+    if (t - this.lastPointT > 0.6) return null
+    const n = new Map<string, number>()
+    for (const a of this.aims) if (a.key) n.set(a.key, (n.get(a.key) ?? 0) + 1)
+    const key = [...n].sort((a, b) => b[1] - a[1])[0]
+    return key && key[1] >= 3 ? this.aims.findLast((a) => a.key === key[0])!.ndc : null
+  }
+
   private debounce(raw: Pose, t: number) {
     if (raw === this.candidate) this.candidateFrames++
     else {

@@ -234,6 +234,7 @@ export class Chat {
     const w = window as unknown as { SpeechRecognition?: new () => any; webkitSpeechRecognition?: new () => any }
     const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition
     if (!Ctor) return this.onToast('Dictée non disponible dans ce navigateur')
+    this.onToast('Dictée : votre voix peut être envoyée au fournisseur du navigateur (Google, Apple…) pour être transcrite')
     const rec = new Ctor()
     rec.lang = 'fr-FR'
     rec.interimResults = false

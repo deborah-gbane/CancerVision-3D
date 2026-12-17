@@ -54,10 +54,10 @@ Sources citées dans le site : Institut National du Cancer (https://www.e-cancer
 - [ ] **Cancer du sein inflammatoire — origine / fréquence** — Vaisseaux lymphatiques de la peau · Rare : ≈ 1 à 5 % des cancers du sein
 - [ ] **Cancer du sein inflammatoire — description** — Des cellules cancéreuses bouchent les petits vaisseaux lymphatiques de la peau. Le sein devient rouge, chaud et gonflé, avec un aspect de « peau d’orange », souvent en quelques semaines, parfois sans boule palpable.
 - [ ] **Cancer du sein inflammatoire — À ne pas confondre** — Ce n’est pas une infection : des signes qui ne s’améliorent pas rapidement sous traitement doivent faire consulter sans attendre.
-- [ ] **Cancer triple négatif — origine / fréquence** — Profil biologique des cellules · ≈ 15 % des cancers du sein
+- [ ] **Cancer triple négatif — origine / fréquence** — Profil biologique des cellules · ≈ 15 % en Europe, plus fréquent en Afrique de l’Ouest
 - [ ] **Cancer triple négatif — description** — C’est un profil, pas un lieu d’origine. Les cellules n’ont ni récepteurs aux œstrogènes (RE), ni récepteurs à la progestérone (RP), ni excès de la protéine HER2. L’hormonothérapie et les traitements anti-HER2 ne sont donc pas efficaces.
-- [ ] **Cancer triple négatif — Traitements** — Chimiothérapie, et selon les cas immunothérapie ou thérapies ciblées récentes. Il est plus fréquent chez les femmes jeunes et en cas de mutation BRCA1.
-- [ ] **Profil Hormonosensible** — RE+ / RP+ / HER2 normal : le plus fréquent (environ 7 cas sur 10), sensible à l’hormonothérapie.
+- [ ] **Cancer triple négatif — Traitements** — Chimiothérapie, et selon les cas immunothérapie ou thérapies ciblées récentes. Il est plus fréquent chez les femmes jeunes, en Afrique de l’Ouest, et en cas de mutation BRCA1.
+- [ ] **Profil Hormonosensible** — RE+ / RP+ / HER2 normal : le plus fréquent (environ 7 cas sur 10 en Europe, moins en Afrique de l’Ouest), sensible à l’hormonothérapie.
 - [ ] **Profil HER2+** — Excès de récepteurs HER2 à la surface (environ 15 % des cas) : traité par des anti-HER2.
 - [ ] **Profil Triple négatif** — Aucun des trois récepteurs : ni RE, ni RP, ni excès de HER2.
 
@@ -67,8 +67,8 @@ Sources citées dans le site : Institut National du Cancer (https://www.e-cancer
 - [ ] **Stade 0 — Pronostic** — Excellent : à ce stade, la guérison est la règle.
 - [ ] **Stade I (T1 · N0 · M0) — Petite tumeur infiltrante** — La tumeur mesure 2 cm au plus et les ganglions ne sont pas atteints (ou seulement par quelques cellules isolées).
 - [ ] **Stade I — Dépistage** — C’est le stade que le dépistage permet le plus souvent de détecter.
-- [ ] **Stade II (T1-2 · N1 ou T3 · N0) — Tumeur plus grande ou ganglions proches** — La tumeur mesure entre 2 et 5 cm, ou elle est plus petite mais 1 à 3 ganglions de l’aisselle sont atteints.
-- [ ] **Stade III (T3-4 · N1-3 · M0) — Cancer localement avancé** — La tumeur dépasse 5 cm avec des ganglions atteints, ou au moins 4 ganglions sont touchés (aisselle, au-dessus de la clavicule, le long du sternum), ou la tumeur atteint la peau ou la paroi thoracique.
+- [ ] **Stade II (T0-1 · N1, T2 · N0-1 ou T3 · N0) — Tumeur plus grande ou ganglions proches** — La tumeur mesure entre 2 et 5 cm, avec ou sans 1 à 3 ganglions de l’aisselle atteints ; ou elle est plus petite mais 1 à 3 ganglions sont atteints ; ou elle dépasse 5 cm sans ganglion atteint.
+- [ ] **Stade III (T3 · N1, T4 ou N2-3 · M0) — Cancer localement avancé** — La tumeur dépasse 5 cm avec des ganglions atteints, ou au moins 4 ganglions sont touchés (aisselle, au-dessus de la clavicule, le long du sternum), ou la tumeur atteint la peau ou la paroi thoracique.
 - [ ] **Stade IV (tout T · tout N · M1) — Cancer métastatique** — Des cellules se sont fixées à distance du sein : os, poumons, foie, cerveau, quelle que soit la taille de la tumeur.
 - [ ] **Stade IV — Aujourd’hui** — Des traitements existent aussi à ce stade : ils permettent de contrôler la maladie, souvent pendant des années.
 - [ ] **Avertissement** — Le stade guide le choix du traitement, mais chaque situation est unique : seule l’équipe médicale peut l’établir.
@@ -90,10 +90,11 @@ Sources citées dans le site : Institut National du Cancer (https://www.e-cancer
 - [ ] **Un mamelon qui se rétracte** — Un mamelon qui rentre vers l’intérieur ou change de direction, alors qu’il ne l’était pas auparavant.
 - [ ] **Un écoulement du mamelon** — Un écoulement spontané, d’un seul côté, clair ou teinté de sang, en dehors de l’allaitement.
 - [ ] **Une peau d’orange** — La peau s’épaissit et se creuse de petits pores, comme une écorce d’orange.
-- [ ] **Une rougeur, un sein chaud et gonflé** — Une rougeur étendue et une chaleur qui ne passent pas rapidement doivent faire consulter vite (forme inflammatoire possible).
+- [ ] **Un sein chaud, gonflé, rouge ou violacé** — Une zone étendue, chaude, qui ne passe pas rapidement doit faire consulter vite (forme inflammatoire possible). Sur une peau noire, elle paraît souvent violacée ou plus foncée que le reste, pas rouge : fiez-vous aussi à la chaleur, au gonflement et à la comparaison avec l’autre sein.
 - [ ] **Un ganglion sous le bras** — Une petite boule dure et persistante dans l’aisselle ou au-dessus de la clavicule.
 - [ ] **Un changement de forme ou de taille** — Un sein qui change de volume ou de contour, une asymétrie nouvelle.
-- [ ] **Message** — La plupart de ces signes ont une cause bénigne (kyste, infection, variation hormonale). Mais tout changement doit être montré à un médecin, sans attendre le prochain rendez-vous.
+- [ ] **Une plaie ou des croûtes** — Une plaie du sein qui ne guérit pas, des croûtes ou un eczéma du mamelon, d’un seul côté. C’est parfois la maladie de Paget du mamelon.
+- [ ] **Message** — La plupart de ces signes ont une cause bénigne (kyste, infection, variation hormonale). Mais tout changement doit être montré à un médecin, sans attendre le prochain rendez-vous. Pendant la grossesse et l’allaitement aussi : une boule qui persiste ou un sein rouge et chaud qui ne s’améliore pas vite avec le traitement doit être examiné.
 
 ## Chapitre 7 — Prévention et dépistage
 
@@ -164,12 +165,13 @@ Sources citées dans le site : Institut National du Cancer (https://www.e-cancer
 
 - [ ] **La consultation** — Après un signe inhabituel ou une mammographie de dépistage anormale, le médecin examine les seins et les aisselles, et prescrit les examens nécessaires.
 - [ ] **Le bilan d’imagerie** — Mammographie, échographie, parfois IRM : ces examens précisent la taille, la forme et la localisation de l’anomalie.
-- [ ] **La biopsie** — Sous anesthésie locale et guidée par l’imagerie, une fine aiguille prélève quelques fragments de tissu. Seule leur analyse au microscope confirme, ou non, un cancer, et en précise le type.
+- [ ] **La biopsie** — Sous anesthésie locale et guidée par l’imagerie, une aiguille spéciale prélève quelques fragments de tissu. Seule leur analyse au microscope confirme, ou non, un cancer, et en précise le type.
 - [ ] **La biopsie — Bon à savoir** — Une grande partie des biopsies concluent à une lésion bénigne.
 - [ ] **L’annonce et la décision** — Lors d’une consultation dédiée, le diagnostic est expliqué. Les spécialistes (chirurgien, oncologue, radiothérapeute, radiologue, pathologiste) se réunissent en réunion de concertation pluridisciplinaire pour proposer le traitement le mieux adapté, remis sous forme de programme personnalisé de soins.
 - [ ] **La chirurgie** — Le plus souvent, on retire seulement la tumeur avec une marge de tissu sain (tumorectomie) et le sein est conservé. Parfois, une ablation du sein (mastectomie) est nécessaire. Le ganglion sentinelle, premier ganglion de drainage, est repéré et analysé.
 - [ ] **La radiothérapie** — Après une chirurgie conservatrice, des rayons ciblés détruisent les cellules qui pourraient subsister. Les séances sont courtes et indolores, sur quelques semaines.
 - [ ] **Les traitements médicaux** — Selon le profil de la tumeur : hormonothérapie, chimiothérapie, thérapies ciblées (par exemple anti-HER2) ou immunothérapie. Ils agissent dans tout le corps, avant ou après la chirurgie.
+- [ ] **Les traitements médicaux — Le prix des soins** — En Côte d’Ivoire, plusieurs médicaments contre le cancer sont subventionnés par l’État et remis gratuitement au CNRAO. Ne renoncez pas aux soins par peur du prix : demandez d’abord.
 - [ ] **Le suivi et l’après** — Des consultations et une mammographie régulières assurent la surveillance. Une reconstruction du sein est possible. Les soins de support (psychologue, activité physique adaptée, nutrition, gestion de la fatigue) accompagnent tout le parcours.
 - [ ] **Le suivi et l’après — Aujourd’hui** — La grande majorité des femmes traitées pour un cancer du sein détecté tôt en guérissent.
 
@@ -344,9 +346,10 @@ Sources citées dans le site : Institut National du Cancer (https://www.e-cancer
 - [ ] **signs.nipple** — Le mamelon se rétracte, comme aspiré vers l’intérieur. S’il ne l’était pas auparavant, ce changement mérite une consultation.
 - [ ] **signs.discharge** — Un écoulement apparaît au mamelon, spontanément, d’un seul côté. Clair ou teinté de sang, il doit être signalé à un médecin.
 - [ ] **signs.orange** — La peau s’épaissit et se creuse de petits pores, comme une écorce d’orange. C’est le signe que les vaisseaux lymphatiques de la peau sont gênés.
-- [ ] **signs.redness** — Une rougeur étendue, une chaleur, un sein qui gonfle en quelques semaines. Si cela ne passe pas rapidement, il faut consulter vite.
+- [ ] **signs.redness** — Un sein chaud, qui gonfle en quelques semaines, avec une zone rouge. Sur une peau noire, elle paraît plutôt violacée ou plus foncée. Si cela ne passe pas rapidement, il faut consulter vite.
 - [ ] **signs.node** — Sous le bras, un ganglion devenu dur et persistant. C’est parfois le premier signe perçu.
 - [ ] **signs.shape** — Le contour du sein se modifie, une asymétrie nouvelle apparaît. Connaître ses seins permet de repérer ce type de changement.
+- [ ] **signs.wound** — Une plaie qui ne guérit pas, des croûtes ou un eczéma sur le mamelon, d’un seul côté. Ce n’est pas toujours un simple problème de peau : il faut le montrer rapidement à un médecin.
 - [ ] **prevention.palpation** — L’autopalpation se fait avec la pulpe de trois doigts, par petits cercles, en appuyant d’abord doucement, puis plus fermement. On suit toujours le même chemin, pour n’oublier aucune zone, jusqu’à l’aisselle.
 - [ ] **prevention.interactive** — À vous. Avec votre main devant la caméra, ou avec la souris, parcourez le sein comme pour le palper. Les zones examinées s’illuminent. Une anomalie est peut-être cachée quelque part.
 - [ ] **prevention.lumpFound** — Ici, sous vos doigts, une zone plus ferme. Dans la réalité, une boule qui persiste doit toujours être montrée à un médecin. Le plus souvent, elle n’est pas grave.
@@ -362,7 +365,7 @@ Sources citées dans le site : Institut National du Cancer (https://www.e-cancer
 - [ ] **morph.senior** — Avec les années, et surtout après la ménopause, la graisse remplace une grande partie de la glande. Le sein devient moins dense, et la mammographie plus facile à interpréter.
 - [ ] **care.consult** — Tout commence souvent par une consultation. Un signe a été remarqué, ou une mammographie de dépistage a montré une image inhabituelle. Le médecin examine, puis oriente vers des examens complémentaires.
 - [ ] **care.imaging** — Mammographie, échographie, parfois IRM. Chaque technique apporte un éclairage différent, pour préciser la taille, la forme et la position exacte de l’anomalie.
-- [ ] **care.biopsy** — La biopsie est l’étape décisive. Guidée par l’échographie, sous anesthésie locale, une fine aiguille prélève quelques fragments. Leur analyse au microscope dira s’il s’agit, ou non, d’un cancer. Bien souvent, la réponse est rassurante.
+- [ ] **care.biopsy** — La biopsie est l’étape décisive. Guidée par l’échographie, sous anesthésie locale, une aiguille spéciale prélève quelques fragments. Leur analyse au microscope dira s’il s’agit, ou non, d’un cancer. Bien souvent, la réponse est rassurante.
 - [ ] **care.rcp** — Si le diagnostic est confirmé, il est annoncé lors d’une consultation dédiée, avec le temps nécessaire. Puis une équipe de spécialistes se réunit pour construire, ensemble, le traitement le mieux adapté à chaque personne.
 - [ ] **care.surgery** — Le plus souvent, le chirurgien retire uniquement la tumeur, entourée d’une marge de tissu sain, et le sein est conservé. Le ganglion sentinelle, premier relais lymphatique, est repéré, retiré et analysé.
 - [ ] **care.radio** — Après une chirurgie conservatrice, la radiothérapie vient compléter le traitement. Des faisceaux précis visent le sein, pour détruire les cellules qui pourraient subsister. Les séances sont brèves et indolores.

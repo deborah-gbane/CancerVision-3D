@@ -58,6 +58,7 @@ import type { Chapter } from '../chapters/Chapter'
 import { Compare, Prevention, Quiz, Signs } from '../chapters/Chapters58'
 import { Care } from '../chapters/Care'
 import { SkinDeformer } from '../scenes/WarningSigns'
+import { DARK_TONES } from '../anatomy/textures'
 import { Morphology, type AgeGroup, type BreastSize } from '../anatomy/Morphology'
 import { CellInspector } from '../ui/CellInspector'
 import { CELLS, type CellType } from '../content/cells'
@@ -166,7 +167,7 @@ export class App {
       await nextFrame()
     }
 
-    await progress(0.02, 'Moteur de rendu')
+    await progress(0.02, 'Préparation de la 3D')
     await this.world.build(this.renderer, progress)
 
     await progress(0.76, 'Échelle cellulaire')
@@ -178,7 +179,7 @@ export class App {
     this.stageTumor = new StageTumor()
     this.world.scene.add(this.stageTumor.group)
 
-    await progress(0.8, 'Post-traitement')
+    await progress(0.8, 'Lumières')
     this.postfx = new PostFX(this.renderer, this.world.scene, this.camera)
     this.director = new CameraDirector(this.camera, this.renderer.domElement)
     this.director.reducedMotion = this.store.get('reducedMotion')
@@ -192,7 +193,7 @@ export class App {
     this.resize()
     new ResizeObserver(() => this.resize()).observe(this.stage)
 
-    await progress(0.92, 'Compilation des shaders')
+    await progress(0.92, 'Derniers réglages')
     this.director.jumpTo(SHOTS.wide())
     await this.renderer.compileAsync(this.world.scene, this.camera)
     await this.renderer.compileAsync(this.micro.scene, this.camera)
@@ -211,7 +212,19 @@ export class App {
       /* ignore */
     }
     if (gesturesWereOn && !this.mobile) void this.toggleGestures(true)
-    this.playIntro()
+    // lien direct vers un chapitre (#chapitre-7) : pas d'intro
+    const direct = this.hashChapter()
+    if (direct > 1) void this.changeSectionAwait(direct)
+    else this.playIntro()
+    window.addEventListener('hashchange', () => {
+      const n = this.hashChapter()
+      if (n) void this.changeSectionAwait(n)
+    })
+  }
+
+  private hashChapter() {
+    const n = Number(/^#chapitre-(\d)$/.exec(location.hash)?.[1] ?? 0)
+    return SECTIONS.some((s) => s.ready && s.index === n) ? n : 0
   }
 
   /* ================================================================ */
@@ -229,6 +242,7 @@ export class App {
       morph: (kind, v) => {
         if (kind === 'tone') {
           this.morphology.setTone(v)
+          this.inflammation.dark = DARK_TONES.includes(v)
         }
         if (kind === 'size') this.morphology.setSize(v as BreastSize)
         if (kind === 'age') {
@@ -375,17 +389,6 @@ export class App {
       isReducedMotion: () => this.store.get('reducedMotion'),
     })
 
-    // petits écrans : chaque panneau de chapitre peut se replier sur son titre
-    this.ui.querySelectorAll<HTMLElement>('.panel-step').forEach((panel) => {
-      const btn = html<HTMLButtonElement>(`<button type="button" class="panel-toggle mono" aria-expanded="false">Détails</button>`)
-      btn.addEventListener('click', () => {
-        const open = panel.classList.toggle('expanded')
-        btn.setAttribute('aria-expanded', String(open))
-        btn.textContent = open ? 'Réduire' : 'Détails'
-      })
-      panel.prepend(btn)
-    })
-
     const deps = {
       ui: this.ui,
       world: this.world,
@@ -408,10 +411,10 @@ export class App {
     this.quiz.onSection = (sec) => this.goToSection(sec)
     this.prevention.panel.onStartCamera = () => void this.toggleGestures(true)
     this.chapters = { 5: this.compare, 6: this.signs, 7: this.prevention, 8: this.quiz, 9: new Care(deps) }
-    // les nouveaux panneaux sont aussi repliables sur mobile
+    // petits écrans : le texte est ouvert d'emblée, et chaque panneau peut se replier sur son titre
     this.ui.querySelectorAll<HTMLElement>('.panel-step').forEach((panel) => {
-      if (panel.querySelector(':scope > .panel-toggle')) return
-      const btn = html<HTMLButtonElement>(`<button type="button" class="panel-toggle mono" aria-expanded="false">Détails</button>`)
+      panel.classList.add('expanded')
+      const btn = html<HTMLButtonElement>(`<button type="button" class="panel-toggle mono" aria-expanded="true">Réduire</button>`)
       btn.addEventListener('click', () => {
         const open = panel.classList.toggle('expanded')
         btn.setAttribute('aria-expanded', String(open))
@@ -499,7 +502,7 @@ export class App {
           this.hud.setPointer(null)
         }
       },
-      getHovered: () => (this.uiTarget ? `ui:${this.uiTargetId}` : this.cellHover ? this.cellHover.key : s.get('hovered')),
+      getHovered: () => (this.uiTarget ? `ui:${this.uiIds.get(this.uiTarget)}` : this.cellHover ? this.cellHover.key : s.get('hovered')),
       select: live(() => {
         // clic gestuel sur l'interface (bouton, onglet, étape, curseur…)
         if (this.uiTarget) return this.gestureClick(this.uiTarget)
@@ -605,7 +608,9 @@ export class App {
 
   /* ---------- l'index comme souris, sur tout le site ---------- */
   private uiTarget: HTMLElement | null = null
-  private uiTargetId = 0
+  /** un numéro stable par élément : un tremblement ne remet pas la sélection à zéro */
+  private readonly uiIds = new WeakMap<HTMLElement, number>()
+  private uiCount = 0
   private static readonly CLICKABLE =
     'button:not(:disabled), a[href], input[type="checkbox"], input[type="range"], [role="tab"], [role="radio"], [data-q], [data-ch], [data-care], [data-sign], [data-stage], [data-step], [data-type], [data-tab], [data-section]'
 
@@ -613,15 +618,17 @@ export class App {
   private uiAt(ndc: { x: number; y: number }): HTMLElement | null {
     const x = ((ndc.x + 1) / 2) * innerWidth
     const y = ((1 - ndc.y) / 2) * innerHeight
-    if (this.uiTarget?.isConnected) {
-      const r = this.uiTarget.getBoundingClientRect()
-      // l'aimantation ne vaut que pour une vraie cible (bouton, pastille…), pas un grand bloc
-      const m = 22 // marge de tolérance (px)
-      if (x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m) return this.uiTarget
+    const away = (e: HTMLElement) => {
+      const r = e.getBoundingClientRect()
+      return Math.max(r.left - x, x - r.right, r.top - y, y - r.bottom) // distance au bord, négative à l'intérieur
     }
     const hit = document.elementFromPoint(x, y) as HTMLElement | null
+    let el = hit?.closest<HTMLElement>(App.CLICKABLE) ?? null
+    // aimantation : la cible visée tient jusqu'à 22 px autour d'elle, 5 px seulement si le doigt est déjà sur la voisine
+    if (this.uiTarget?.isConnected && away(this.uiTarget) < (el && el !== this.ui ? 5 : 22)) return this.uiTarget
     if (!hit || hit.tagName === 'CANVAS') return null
-    const el = hit.closest<HTMLElement>(App.CLICKABLE)
+    // entre deux petites cibles : la plus proche du même groupe
+    if (!el || el === this.ui) el = [...(hit.closest('.glass, .chat')?.querySelectorAll<HTMLElement>(App.CLICKABLE) ?? [])].filter((e) => away(e) < 14).sort((a, b) => away(a) - away(b))[0] ?? null
     // la racine de l'interface porte data-section : ce n'est pas une cible
     if (!el || el === this.ui || el.closest('[inert]')) return null
     const r = el.getBoundingClientRect()
@@ -640,6 +647,7 @@ export class App {
       const x = ((ndc.x + 1) / 2) * innerWidth
       const y = ((1 - ndc.y) / 2) * innerHeight
       let el = document.elementFromPoint(x, y) as HTMLElement | null
+      if (el?.closest('[role="radio"]')) el = null // sur un choix (couleur, taille…), le panneau ne bouge pas
       while (el && el !== this.ui) {
         const oy = getComputedStyle(el).overflowY
         if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 4) break
@@ -669,7 +677,7 @@ export class App {
     this.uiTarget?.classList.remove('gesture-hover')
     this.uiTarget = el
     if (el) {
-      this.uiTargetId++
+      if (!this.uiIds.has(el)) this.uiIds.set(el, ++this.uiCount)
       el.classList.add('gesture-hover')
     }
   }
@@ -1059,6 +1067,7 @@ export class App {
     if (from === 4) await this.stages.exit()
     if (this.chapters[from]) await this.chapters[from].exit()
     this.store.set({ section: to })
+    history.replaceState(null, '', `#chapitre-${to}`) // le lien copié ouvre ce chapitre
     // ← → servent aux étapes dans les chapitres ; à la rotation au chapitre 1
     this.director.controls.stopListenToKeyEvents()
     if (to === 1) this.director.controls.listenToKeyEvents(window)

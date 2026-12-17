@@ -1,5 +1,5 @@
 /**
- * Chapitre 9 : parcours de soins (France). Sources : INCa (parcours de soins,
+ * Chapitre 9 : parcours de soins. Sources : CNRAO (coût des médicaments, CICG oct. 2025), INCa (parcours de soins,
  * dispositif d'annonce, RCP, PPS), Ligue contre le cancer.
  */
 export type CareStepId = 'consult' | 'imaging' | 'biopsy' | 'rcp' | 'surgery' | 'radio' | 'treatments' | 'followup'
@@ -19,7 +19,7 @@ export const CARE_STEPS: CareStep[] = [
     id: 'biopsy',
     title: 'La biopsie',
     short: 'Biopsie',
-    text: 'Sous anesthésie locale et guidée par l’imagerie, une fine aiguille prélève quelques fragments de tissu. Seule leur analyse au microscope confirme, ou non, un cancer, et en précise le type.',
+    text: 'Sous anesthésie locale et guidée par l’imagerie, une aiguille spéciale prélève quelques fragments de tissu. Seule leur analyse au microscope confirme, ou non, un cancer, et en précise le type.',
     note: { label: 'Bon à savoir', text: 'Une grande partie des biopsies concluent à une lésion bénigne.', tone: 'hope' },
   },
   {
@@ -40,6 +40,7 @@ export const CARE_STEPS: CareStep[] = [
     title: 'Les traitements médicaux',
     short: 'Traitements',
     text: 'Selon le profil de la tumeur : hormonothérapie, chimiothérapie, thérapies ciblées (par exemple anti-HER2) ou immunothérapie. Ils agissent dans tout le corps, avant ou après la chirurgie.',
+    note: { label: 'Le prix des soins', text: 'En Côte d’Ivoire, plusieurs médicaments contre le cancer sont subventionnés par l’État et remis gratuitement au CNRAO. Ne renoncez pas aux soins par peur du prix : demandez d’abord.', tone: 'hope' },
   },
   {
     id: 'followup',

@@ -9,7 +9,7 @@
  */
 import type * as THREE from 'three'
 import type { LayerSystem } from './LayerSystem'
-import { SKIN_TONES, createSkinTextures } from './textures'
+import { DEFAULT_TONE, SKIN_TONES, createSkinTextures } from './textures'
 import { AREOLA_RATIO } from './Breast'
 
 export type BreastSize = 'S' | 'M' | 'L'
@@ -23,7 +23,7 @@ const AGE_MORPH: Record<AgeGroup, { L2: number; L4: number; L5: number }> = {
 }
 
 export class Morphology {
-  tone = 'medium'
+  tone = DEFAULT_TONE
   sizeKey: BreastSize = 'M'
   age: AgeGroup = 'middle'
   private readonly layers: LayerSystem

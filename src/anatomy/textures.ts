@@ -24,20 +24,25 @@ export interface SkinTone {
   montgomery: string
 }
 
-/** Quatre carnations, de claire à foncée : chaque sein est différent. */
+/** Cinq carnations, de claire à très foncée : chaque sein est différent. */
 export const SKIN_TONES: SkinTone[] = [
   { id: 'claire', label: 'Claire', base: '#efc7b0', rgb: [200, 140, 115], areola: ['#b5736a', '#c4867b', 'rgba(205,150,135,0.5)'], nipple: '#94544b', montgomery: 'rgba(150,85,75,0.55)' },
   { id: 'medium', label: 'Médium', base: '#d7a88f', rgb: [150, 90, 70], areola: ['#8a4a3c', '#9c5848', 'rgba(176,110,92,0.55)'], nipple: '#6e372d', montgomery: 'rgba(120,62,50,0.6)' },
   { id: 'mate', label: 'Mate', base: '#b27b5c', rgb: [120, 70, 45], areola: ['#5e3324', '#6e3d2c', 'rgba(120,70,50,0.55)'], nipple: '#4a271b', montgomery: 'rgba(80,40,28,0.6)' },
   { id: 'foncee', label: 'Foncée', base: '#7b4d35', rgb: [80, 45, 28], areola: ['#3b2017', '#46271c', 'rgba(80,46,32,0.55)'], nipple: '#2c1710', montgomery: 'rgba(50,26,18,0.65)' },
+  { id: 'tres-foncee', label: 'Très foncée', base: '#4f3022', rgb: [52, 28, 18], areola: ['#24130d', '#2c1811', 'rgba(52,29,20,0.55)'], nipple: '#1a0d08', montgomery: 'rgba(28,14,9,0.7)' },
 ]
+/** Le site s'adresse d'abord à la Côte d'Ivoire. */
+export const DEFAULT_TONE = 'foncee'
+/** Carnations où une rougeur se voit peu : elle paraît violacée ou plus foncée. */
+export const DARK_TONES = ['foncee', 'tres-foncee']
 
 /**
  * Peau du sein : carnation, aréole, tubercules de Montgomery, mamelon.
  * L'UV (0.5, 0.5) correspond à l'apex du sein.
  * @param areolaRatio rayon de l'aréole / demi-taille du patch
  */
-export function createSkinTextures(areolaRatio: number, tone: SkinTone = SKIN_TONES[1]) {
+export function createSkinTextures(areolaRatio: number, tone: SkinTone = SKIN_TONES.find((t) => t.id === DEFAULT_TONE)!) {
   const S = 1024
   const rng = createRng(11)
   const [c, g] = canvas(S)

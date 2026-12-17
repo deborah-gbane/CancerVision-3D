@@ -31,14 +31,14 @@ export const STAGES: Stage[] = [
   {
     index: 2,
     roman: 'II',
-    tnm: 'T1-2 · N1 ou T3 · N0',
+    tnm: 'T0-1 · N1, T2 · N0-1 ou T3 · N0',
     title: 'Tumeur plus grande ou ganglions proches',
-    text: 'La tumeur mesure entre 2 et 5 cm, ou elle est plus petite mais 1 à 3 ganglions de l’aisselle sont atteints.',
+    text: 'La tumeur mesure entre 2 et 5 cm, avec ou sans 1 à 3 ganglions de l’aisselle atteints ; ou elle est plus petite mais 1 à 3 ganglions sont atteints ; ou elle dépasse 5 cm sans ganglion atteint.',
   },
   {
     index: 3,
     roman: 'III',
-    tnm: 'T3-4 · N1-3 · M0',
+    tnm: 'T3 · N1, T4 ou N2-3 · M0',
     title: 'Cancer localement avancé',
     text: 'La tumeur dépasse 5 cm avec des ganglions atteints, ou au moins 4 ganglions sont touchés (aisselle, au-dessus de la clavicule, le long du sternum), ou la tumeur atteint la peau ou la paroi thoracique.',
   },

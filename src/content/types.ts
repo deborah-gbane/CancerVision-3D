@@ -62,16 +62,16 @@ export const CANCER_TYPES: CancerType[] = [
     name: 'Cancer triple négatif',
     short: 'Triple négatif',
     origin: 'Profil biologique des cellules',
-    frequency: '≈ 15 % des cancers du sein',
+    frequency: '≈ 15 % en Europe, plus fréquent en Afrique de l’Ouest',
     text: 'C’est un profil, pas un lieu d’origine. Les cellules n’ont ni récepteurs aux œstrogènes (RE), ni récepteurs à la progestérone (RP), ni excès de la protéine HER2. L’hormonothérapie et les traitements anti-HER2 ne sont donc pas efficaces.',
-    key: { label: 'Traitements', text: 'Chimiothérapie, et selon les cas immunothérapie ou thérapies ciblées récentes. Il est plus fréquent chez les femmes jeunes et en cas de mutation BRCA1.' },
+    key: { label: 'Traitements', text: 'Chimiothérapie, et selon les cas immunothérapie ou thérapies ciblées récentes. Il est plus fréquent chez les femmes jeunes, en Afrique de l’Ouest, et en cas de mutation BRCA1.' },
   },
 ]
 
 /** Profils moléculaires comparés dans la vue « récepteurs ». */
 export type ReceptorProfile = 'luminal' | 'her2' | 'tn'
 export const RECEPTOR_PROFILES: { id: ReceptorProfile; label: string; text: string }[] = [
-  { id: 'luminal', label: 'Hormonosensible', text: 'RE+ / RP+ / HER2 normal : le plus fréquent (environ 7 cas sur 10), sensible à l’hormonothérapie.' },
+  { id: 'luminal', label: 'Hormonosensible', text: 'RE+ / RP+ / HER2 normal : le plus fréquent (environ 7 cas sur 10 en Europe, moins en Afrique de l’Ouest), sensible à l’hormonothérapie.' },
   { id: 'her2', label: 'HER2+', text: 'Excès de récepteurs HER2 à la surface (environ 15 % des cas) : traité par des anti-HER2.' },
   { id: 'tn', label: 'Triple négatif', text: 'Aucun des trois récepteurs : ni RE, ni RP, ni excès de HER2.' },
 ]

@@ -4,7 +4,7 @@
  *  - InfoPanel (droite, au clic) : nom, rôle, schéma 2D, fait clé, sources
  */
 import { LAYERS, LAYER_BY_ID, SOURCES, type LayerId } from '../content/layers'
-import { SKIN_TONES } from '../anatomy/textures'
+import { DEFAULT_TONE, SKIN_TONES } from '../anatomy/textures'
 import type { CutMode } from '../anatomy/LayerSystem'
 import { SAGITTAL_SCHEMA } from './schema'
 import { $, html } from './dom'
@@ -32,6 +32,21 @@ export class LayerPanel {
           <h2>Couches du sein</h2>
           <button class="panel-toggle mono" type="button" aria-expanded="false">Afficher</button>
         </header>
+        <div class="morph">
+          <span class="eyebrow mono">Morphologie</span>
+          <div class="tones" role="radiogroup" aria-label="Carnation">${SKIN_TONES.map((t) => `<button type="button" role="radio" data-morph="tone" data-v="${t.id}" aria-checked="${t.id === DEFAULT_TONE}" title="${t.label}" aria-label="Carnation ${t.label.toLowerCase()}" style="--c:${t.base}"></button>`).join('')}</div>
+          <div class="seg" role="radiogroup" aria-label="Taille du sein">${(['S', 'M', 'L'] as const).map((s) => `<button type="button" role="radio" data-morph="size" data-v="${s}" aria-checked="${s === 'M'}">${{ S: 'Petit', M: 'Moyen', L: 'Grand' }[s]}</button>`).join('')}</div>
+          <div class="seg" role="radiogroup" aria-label="Âge">${(
+            [
+              ['young', '30 ans'],
+              ['middle', '50 ans'],
+              ['senior', '70 ans'],
+            ] as const
+          )
+            .map(([v, l]) => `<button type="button" role="radio" data-morph="age" data-v="${v}" aria-checked="${v === 'middle'}">${l}</button>`)
+            .join('')}</div>
+          <p class="morph-note"></p>
+        </div>
         <ol class="layer-list">
           ${LAYERS.map(
             (l) => `
@@ -51,21 +66,6 @@ export class LayerPanel {
             <button type="button" role="radio" aria-checked="false" data-cut="axial">Axial</button>
           </div>
           <input class="range" type="range" min="-100" max="100" value="0" data-cut-offset aria-label="Position du plan de coupe" disabled />
-        </div>
-        <div class="morph">
-          <span class="eyebrow mono">Morphologie</span>
-          <div class="tones" role="radiogroup" aria-label="Carnation">${SKIN_TONES.map((t) => `<button type="button" role="radio" data-morph="tone" data-v="${t.id}" aria-checked="${t.id === 'medium'}" title="${t.label}" aria-label="Carnation ${t.label.toLowerCase()}" style="--c:${t.base}"></button>`).join('')}</div>
-          <div class="seg" role="radiogroup" aria-label="Taille du sein">${(['S', 'M', 'L'] as const).map((s) => `<button type="button" role="radio" data-morph="size" data-v="${s}" aria-checked="${s === 'M'}">${{ S: 'Petit', M: 'Moyen', L: 'Grand' }[s]}</button>`).join('')}</div>
-          <div class="seg" role="radiogroup" aria-label="Âge">${(
-            [
-              ['young', '30 ans'],
-              ['middle', '50 ans'],
-              ['senior', '70 ans'],
-            ] as const
-          )
-            .map(([v, l]) => `<button type="button" role="radio" data-morph="age" data-v="${v}" aria-checked="${v === 'middle'}">${l}</button>`)
-            .join('')}</div>
-          <p class="morph-note"></p>
         </div>
       </aside>`)
 
