@@ -78,16 +78,17 @@ interface Cell {
 }
 
 export const MICRO_TAGS = {
-  epithelium: ductPoint(-6.5, 0.12 * Math.PI, R_CELL),
-  membrane: ductPoint(-8, 0.03 * Math.PI, RD),
-  myo: ductPoint(-5, 0.96 * Math.PI, R_MYO),
+  // dans le disque du microscope, sinon le trait finit dans le noir
+  epithelium: ductPoint(-4, 0.12 * Math.PI, R_CELL),
+  membrane: ductPoint(-5, 0.03 * Math.PI, RD),
+  myo: ductPoint(-2.6, 0.96 * Math.PI, R_MYO),
   lumen: new THREE.Vector3(-4, 0.2, 0.2),
   hyper: ductPoint(0, 0.72 * Math.PI, 1.3),
   atypia: ductPoint(0.6, 0.78 * Math.PI, 1.7),
   intact: ductPoint(4.5, 0.97 * Math.PI, RD),
   filled: new THREE.Vector3(2.5, 0.4, 0.2),
   crack: ductPoint(CRACK.x, CRACK.theta, RD),
-  fat: new THREE.Vector3(-6, -6.2, -3.5),
+  fat: new THREE.Vector3(-2.6, -6.2, -3.5),
   vessels: new THREE.Vector3(5.5, -6.4, -2.6),
 }
 
@@ -420,7 +421,7 @@ export class MicroScene {
       N * 2,
     )
     const rungGeo = new THREE.CylinderGeometry(0.075, 0.075, 1, 10)
-    const rungs = new THREE.InstancedMesh(rungGeo, new THREE.MeshPhysicalMaterial({ roughness: 0.3, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.15 }), N)
+    const rungs = new THREE.InstancedMesh(rungGeo, new THREE.MeshPhysicalMaterial({ roughness: 0.5 }), N)
     const palette = [new THREE.Color('#3DFFA8'), new THREE.Color('#7DF9FF'), new THREE.Color('#D9C8FF'), new THREE.Color('#FFE29A')]
     const m = new THREE.Matrix4()
     const a = new THREE.Vector3()
@@ -462,7 +463,7 @@ export class MicroScene {
     this.helixRoot.visible = dna > 0.01
     this.helixRoot.scale.setScalar(0.2 + 0.8 * dna)
     this.helixSpin.rotation.x = time * 0.5 * (reducedMotion ? 0.2 : 1)
-    this.envelope.material.uniforms.uOpacity.value = dna * 0.5
+    this.envelope.material.uniforms.uOpacity.value = dna * 0.25
     const pulse = 0.5 + 0.5 * Math.sin(time * 4)
     for (let i = 0; i < this.rungBase.length; i++) {
       this.c.copy(this.rungBase[i])
@@ -475,6 +476,7 @@ export class MicroScene {
     // les cellules s'effacent derrière le noyau agrandi
     this.cellMat.opacity = 0.52 * (1 - 0.88 * dna)
     this.nucMat.opacity = 1 - 0.9 * dna
+    ;(this.myoMesh.material as THREE.Material).opacity = 0.75 * (1 - 0.92 * dna) // sinon l'ADN se perd sur un fond blanc
     // à fort grossissement du noyau muté, les autres noyaux gêneraient la lecture
     this.nucMesh.visible = dna < 0.6
 

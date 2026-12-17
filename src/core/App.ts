@@ -138,6 +138,7 @@ export class App {
   private zoomNarr = { lastDist: 0, stableSince: 0, said: null as LayerId | null }
   /** décalage horizontal du centre de projection (laisse la place au panneau de droite) */
   private viewShift = 0
+  private viewShiftY = 0
   private viewShiftApplied = -1
 
   constructor(root: HTMLElement) {
@@ -263,7 +264,7 @@ export class App {
       explode: (v) => this.store.setExplode(v),
       pause: () => this.store.set({ paused: !this.store.get('paused') }),
       reset: () => this.resetView(),
-      replay: () => this.playIntro(),
+      replay: () => void this.changeSectionAwait(1).then(() => this.playIntro()),
       reducedMotion: () => this.store.set({ reducedMotion: !this.store.get('reducedMotion') }),
       skipIntro: () => this.intro.skip(),
       section: (i) => this.goToSection(i),
@@ -328,7 +329,10 @@ export class App {
     this.tags = new Tags(this.ui)
     this.stepPanel = new StepPanel(this.ui, {
       go: (step) => void this.formation.go(step),
-      replay: () => this.formation.replay(),
+      replay: () => {
+        this.resume()
+        this.formation.replay()
+      },
     })
     this.formation = new Formation({
       world: this.world,
@@ -374,8 +378,14 @@ export class App {
 
     this.stagesPanel = new StagesPanel(this.ui, {
       scrub: (v) => this.stages.scrub(v),
-      go: (st) => this.stages.go(st),
-      play: () => this.stages.play(),
+      go: (st) => {
+        this.resume()
+        this.stages.go(st)
+      },
+      play: () => {
+        this.resume()
+        this.stages.play()
+      },
       microscope: (step) => void this.openFormationStep(step),
     })
     this.stages = new Stages({
@@ -611,8 +621,9 @@ export class App {
   /** un numéro stable par élément : un tremblement ne remet pas la sélection à zéro */
   private readonly uiIds = new WeakMap<HTMLElement, number>()
   private uiCount = 0
+  // pas d'attribut data-* ici : les panneaux en portent aussi, et un panneau entier était visé à la place de ses boutons
   private static readonly CLICKABLE =
-    'button:not(:disabled), a[href], input[type="checkbox"], input[type="range"], [role="tab"], [role="radio"], [data-q], [data-ch], [data-care], [data-sign], [data-stage], [data-step], [data-type], [data-tab], [data-section]'
+    'button:not(:disabled), a[href], input[type="checkbox"], input[type="range"], [role="tab"], [role="radio"]'
 
   /** Élément d'interface cliquable sous le doigt (hors scène 3D et calques décoratifs). */
   private uiAt(ndc: { x: number; y: number }): HTMLElement | null {
@@ -625,12 +636,11 @@ export class App {
     const hit = document.elementFromPoint(x, y) as HTMLElement | null
     let el = hit?.closest<HTMLElement>(App.CLICKABLE) ?? null
     // aimantation : la cible visée tient jusqu'à 22 px autour d'elle, 5 px seulement si le doigt est déjà sur la voisine
-    if (this.uiTarget?.isConnected && away(this.uiTarget) < (el && el !== this.ui ? 5 : 22)) return this.uiTarget
+    if (this.uiTarget?.isConnected && away(this.uiTarget) < (el ? 5 : 22)) return this.uiTarget
     if (!hit || hit.tagName === 'CANVAS') return null
     // entre deux petites cibles : la plus proche du même groupe
-    if (!el || el === this.ui) el = [...(hit.closest('.glass, .chat')?.querySelectorAll<HTMLElement>(App.CLICKABLE) ?? [])].filter((e) => away(e) < 14).sort((a, b) => away(a) - away(b))[0] ?? null
-    // la racine de l'interface porte data-section : ce n'est pas une cible
-    if (!el || el === this.ui || el.closest('[inert]')) return null
+    if (!el) el = [...(hit.closest('.glass, .chat')?.querySelectorAll<HTMLElement>(App.CLICKABLE) ?? [])].filter((e) => away(e) < 14).sort((a, b) => away(a) - away(b))[0] ?? null
+    if (!el || el.closest('[inert]')) return null
     const r = el.getBoundingClientRect()
     return r.width * r.height < innerWidth * innerHeight * 0.25 ? el : null
   }
@@ -830,6 +840,8 @@ export class App {
     })
 
     s.on('paused', (p) => {
+      // pas de pause au milieu d'un changement de scène : l'écran resterait noir, le chapitre à moitié ouvert
+      if (p && (this.transitioning || this.formation.busy || this.types.busy)) return void s.set({ paused: false })
       if (p) gsap.globalTimeline.pause()
       else gsap.globalTimeline.resume()
       this.toast.show(p ? 'Animation en pause' : 'Animation reprise')
@@ -861,6 +873,7 @@ export class App {
 
     document.documentElement.classList.toggle('reduce-motion', s.get('reducedMotion'))
     this.layerPanel.setVisible(s.get('modes').anatomic)
+    this.director.onMove = this.scope.onMove = () => this.resume()
     this.director.onUserTakeover = () => {
       s.toggleMode('cinematic', false)
       this.toast.show('Cinématique coupée : contrôle manuel')
@@ -879,6 +892,7 @@ export class App {
 
   /* ================================================================ */
   private playIntro() {
+    this.resume()
     this.store.set({ intro: 'playing', selected: null, hovered: null })
     this.store.setExplode(0)
     if (this.store.get('reducedMotion')) {
@@ -894,6 +908,9 @@ export class App {
   }
 
   private resetView() {
+    if (this.transitioning) return
+    // hors du chapitre 1 : retour au cadrage prévu pour l'étape (pas au sein, qui n'est pas dans la scène du microscope)
+    if (this.store.get('section') !== 1) return void this.director.flyTo(this.director.home, 1.4)
     const exploded = this.store.get('modes').exploded
     void this.director.flyTo(exploded ? SHOTS.exploded() : SHOTS.breast(), 1.4)
   }
@@ -913,7 +930,11 @@ export class App {
       return
     }
     const from = this.store.get('section')
-    if (i === from || this.transitioning) return
+    if (this.transitioning) {
+      this.wish = i // clic pendant une transition : on y va juste après
+      return
+    }
+    if (i === from) return
     void this.changeSection(from, i)
     // chapitres 2 et 3 : on peut saisir les cellules (une fois par visite)
     if ((i === 2 || i === 3) && !this.cellHintShown) {
@@ -922,6 +943,7 @@ export class App {
     }
   }
   private cellHintShown = false
+  private wish: number | null = null
 
   /** Taille du texte des panneaux : 100 % → 115 % → 130 % (mémorisée). */
   private cycleTextSize(init = false) {
@@ -1055,6 +1077,7 @@ export class App {
   /** Transition entre chapitres : on quitte proprement l'un avant d'entrer dans l'autre. */
   private async changeSection(from: number, to: number) {
     this.transitioning = true
+    this.resume()
     if (this.intro.playing) this.intro.skip()
     this.store.set({ intro: 'done' })
     if (from === 1) {
@@ -1076,6 +1099,14 @@ export class App {
     if (to === 4) await this.stages.enter()
     if (this.chapters[to]) await this.chapters[to].enter()
     this.transitioning = false
+    const w = this.wish
+    this.wish = null
+    if (w !== null) this.goToSection(w)
+  }
+
+  /** Toute navigation met fin à la pause : en pause, les transitions ne finiraient jamais. */
+  private resume() {
+    if (this.store.get('paused')) this.store.set({ paused: false })
   }
 
   /**
@@ -1121,9 +1152,10 @@ export class App {
 
   /** Chapitre « à étapes » courant (2 ou 3), pour la navigation clavier et les swipes. */
   private stepNav(dir: 1 | -1): boolean {
+    this.resume()
     const sec = this.store.get('section')
-    if (sec === 2) void this.formation.go(this.formation.step + dir)
-    else if (sec === 3) void this.types.go(this.types.index + dir)
+    if (sec === 2) void this.formation.go(this.formation.goal + dir)
+    else if (sec === 3) void this.types.go(this.types.goal + dir)
     else if (sec === 4) this.stages.go(this.stages.round + dir)
     else if (this.chapters[sec]?.nav) this.chapters[sec].nav!(dir)
     else return false
@@ -1213,6 +1245,7 @@ export class App {
       }
       if (k === 'r') {
         const sec = this.store.get('section')
+        this.resume()
         if (sec === 4) return this.stages.play()
         if (this.chapters[sec]?.replay) return this.chapters[sec].replay!()
         return sec === 2 ? this.formation.replay() : sec === 3 ? this.types.replay() : this.resetView()
@@ -1308,12 +1341,17 @@ export class App {
     // chapitres : le sujet glisse vers la gauche pour ne pas passer sous le panneau d'étape
     const wantShift = s.section !== 1 && this.size.w > 820 ? 0.11 : 0
     this.viewShift += (wantShift - this.viewShift) * Math.min(1, dt * 3)
-    if (Math.abs(this.viewShift - this.viewShiftApplied) > 1e-4) {
-      this.viewShiftApplied = this.viewShift
+    // téléphone : le sujet monte dans l'espace libre au-dessus du texte (128 px = en-tête et numéros de chapitres)
+    const sheet = s.section !== 1 && this.size.w <= 820 ? this.ui.querySelector('.panel-step.open.expanded') : null
+    const wantY = sheet ? Math.max(0, 0.5 - (128 + sheet.getBoundingClientRect().top) / 2 / this.size.h) : 0
+    this.viewShiftY += (wantY - this.viewShiftY) * Math.min(1, dt * 3)
+    if (Math.abs(this.viewShift + this.viewShiftY - this.viewShiftApplied) > 1e-4) {
+      this.viewShiftApplied = this.viewShift + this.viewShiftY
       const { w: vw, h: vh } = this.size
-      if (this.viewShift < 1e-3) this.camera.clearViewOffset()
-      else this.camera.setViewOffset(vw, vh, vw * this.viewShift, 0, vw, vh)
+      if (this.viewShiftApplied < 1e-3) this.camera.clearViewOffset()
+      else this.camera.setViewOffset(vw, vh, vw * this.viewShift, vh * this.viewShiftY, vw, vh)
       this.scope.el.style.setProperty('--cx', `${(50 - this.viewShift * 100).toFixed(2)}%`)
+      this.scope.el.style.setProperty('--cy', `${(46 - this.viewShiftY * 100 + (this.viewShiftY > 0.01 ? 4 : 0)).toFixed(2)}%`)
     }
 
     this.postfx.setDepthOfField(s.modes.cinematic, this.director.focusDistance)

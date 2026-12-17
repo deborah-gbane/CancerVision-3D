@@ -56,7 +56,7 @@ const TARGETS: FormationParams[] = [
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 const MICRO_SHOTS: Shot[] = [
   { position: V(1.5, 4.2, 16), target: V(0, -0.5, -1.2) },
-  { position: V(1.4, 0.7, 8.4), target: V(0, -0.2, 1.6) },
+  { position: V(1.8, 1.2, 14), target: V(0, -0.2, 1.6) },
   { position: V(2, 2.4, 12.5), target: V(0.2, -1.4, -1) },
   { position: V(2.2, 0.4, 11.5), target: V(0.6, -1.7, -1) },
   { position: V(-1.5, 0.8, 15), target: V(0.5, -0.5, -0.8) },
@@ -70,7 +70,7 @@ export class Formation {
   where: SceneKind = 'macro'
   active = false
   readonly params: FormationParams = { ...ZERO_PARAMS }
-  private busy = false
+  busy = false
   private pending: number | null = null
   private readonly d: FormationDeps
   private readonly mag = { v: 1 }
@@ -82,6 +82,11 @@ export class Formation {
 
   private get reduced() {
     return this.d.isReducedMotion()
+  }
+
+  /** Étape demandée en dernier (celle en attente si une transition est en cours). */
+  get goal() {
+    return this.pending ?? this.step
   }
 
   /** Plan rapproché sur un canal du sein détaillé (point de bascule macro ↔ micro). */
@@ -115,7 +120,7 @@ export class Formation {
     this.mag.v = 1
     this.setMag(40, 2.4)
     void d.scope.to(34, 'vmin', 2.4)
-    setTimeout(() => d.say('… puis dans un canal galactophore.'), this.reduced ? 0 : 1300)
+    setTimeout(() => this.where === 'macro' && d.say('… puis dans un canal galactophore.'), this.reduced ? 0 : 1300)
     await d.director.flyTo(this.ductShot(), 2.4, 'power2.in')
 
     // 2. bascule sous l'iris fermé
@@ -133,9 +138,17 @@ export class Formation {
     this.finish()
   }
 
+  /** Termine en accéléré le mouvement en cours : on ne quitte jamais le chapitre au milieu d'un changement d'échelle. */
+  private async settle() {
+    this.pending = null
+    gsap.globalTimeline.timeScale(8)
+    while (this.busy) await new Promise((r) => setTimeout(r, 30))
+    gsap.globalTimeline.timeScale(1)
+  }
+
   async exit() {
     const d = this.d
-    this.pending = null
+    await this.settle()
     this.busy = true
     d.panel.setVisible(false)
     if (this.where === 'micro') {

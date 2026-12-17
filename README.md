@@ -14,6 +14,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # vérification TypeScript + build de production dans dist/
 npm test           # sécurité des réponses de santé (lancé aussi avant chaque mise en ligne)
+node scripts/test-chapitres.mjs   # parcourt les 9 chapitres dans Chrome (avec `npm run dev -- --port 4198` lancé)
 npm run preview    # sert dist/ en local
 ```
 

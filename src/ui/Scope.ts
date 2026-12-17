@@ -16,6 +16,8 @@ export class Scope {
   private readonly mag: HTMLElement
   private readonly state = { r: SCOPE_OPEN, unit: 'vmax' as 'vmax' | 'vmin' }
   reducedMotion = false
+  /** voir CameraDirector.onMove */
+  onMove: () => void = () => {}
 
   constructor(parent: HTMLElement) {
     this.el = html(`
@@ -41,6 +43,7 @@ export class Scope {
 
   /** Anime le rayon. On convertit vmax ↔ vmin au passage par 0 (fermé). */
   to(r: number, unit: 'vmax' | 'vmin', duration: number, ease = 'power2.inOut'): Promise<void> {
+    this.onMove()
     if (this.reducedMotion) duration = Math.min(duration, 0.15)
     if (unit !== this.state.unit) {
       // conversion approximative pour éviter un saut visuel
@@ -49,7 +52,7 @@ export class Scope {
       this.state.unit = unit
     }
     return new Promise((resolve) => {
-      gsap.to(this.state, { r, duration, ease, overwrite: true, onUpdate: () => this.apply(), onComplete: () => resolve() })
+      gsap.to(this.state, { r, duration, ease, overwrite: true, onUpdate: () => this.apply(), onComplete: () => resolve(), onInterrupt: () => resolve() })
     })
   }
 }

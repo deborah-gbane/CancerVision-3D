@@ -75,7 +75,14 @@ export class Tags {
         return avoid.some((r) => right > r.left - 6 && left < r.right + 6 && y - 34 > r.top - 20 && y - 34 < r.bottom + 20)
       }
       if (hits(side) && !hits(-side as 1 | -1)) side = -side as 1 | -1
-      placed.push({ t, x, y, lx: x + side * 56, ly: y - 34, side, w: tw })
+      // petit écran : l'étiquette reste entière à l'écran, et s'efface si sa cible est sous le texte
+      const left = THREE.MathUtils.clamp(side > 0 ? x + 56 : x - 56 - tw, 8, Math.max(8, w - 8 - tw))
+      if (w <= 820 && avoid.some((r) => y > r.top)) {
+        t.alpha = 0
+        t.el.style.opacity = t.line.style.opacity = '0'
+        continue
+      }
+      placed.push({ t, x, y, lx: side > 0 ? left : left + tw, ly: w <= 820 ? Math.max(144, y - 34) : y - 34, side, w: tw })
     }
 
     // anti-chevauchement : relaxation verticale des étiquettes qui se recouvrent

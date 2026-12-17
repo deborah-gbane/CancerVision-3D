@@ -53,6 +53,11 @@ export class CameraDirector {
   /** appelé quand l'utilisateur reprend la main pendant la cinématique */
   onUserTakeover: () => void = () => {}
 
+  /** appelé à chaque vol : un déplacement demandé met fin à la pause (sinon il n'arriverait jamais) */
+  onMove: () => void = () => {}
+  /** dernier cadrage demandé (bouton « recentrer ») */
+  home: Shot = SHOTS.breast()
+
   private flight: gsap.core.Tween | null = null
   private phase = 0
   private sway = { azimuth: 0, elevation: 0, radius: 6 }
@@ -92,8 +97,10 @@ export class CameraDirector {
   }
 
   jumpTo(shot: Shot) {
+    this.home = shot
     this.flight?.kill()
     this.flight = null
+    this.controls.enabled = true // un vol coupé laissait la souris bloquée
     this.camera.position.copy(shot.position)
     this.controls.target.copy(shot.target)
     this.camera.lookAt(shot.target)
@@ -102,6 +109,8 @@ export class CameraDirector {
 
   /** Vol le long d'une courbe Catmull-Rom. Résout la promesse à l'arrivée. */
   flyTo(shot: Shot, duration = 2.4, ease = 'power2.inOut'): Promise<void> {
+    this.onMove()
+    this.home = shot
     if (this.reducedMotion || duration <= 0) {
       this.jumpTo(shot)
       return Promise.resolve()
@@ -134,6 +143,7 @@ export class CameraDirector {
           this.captureSway()
           resolve()
         },
+        onInterrupt: () => resolve(), // vol remplacé par un autre : ne jamais laisser un chapitre attendre
       })
     })
   }

@@ -78,7 +78,7 @@ export class Types {
   readonly params: FormationParams = { ...ZERO_PARAMS }
   readonly fx = { inflam: 0 }
   readonly receptors: ReceptorLevels = { ...PROFILE_LEVELS.tn }
-  private busy = false
+  busy = false
   private pending: number | null = null
   private readonly d: TypesDeps
 
@@ -91,6 +91,11 @@ export class Types {
     return this.d.isReducedMotion()
   }
 
+  /** Type demandé en dernier (celui en attente si une transition est en cours). */
+  get goal() {
+    return this.pending ?? this.index
+  }
+
   async enter() {
     this.active = true
     this.index = 0
@@ -99,9 +104,17 @@ export class Types {
     await this.go(1)
   }
 
+  /** Termine en accéléré le mouvement en cours : on ne quitte jamais le chapitre au milieu d'un changement d'échelle. */
+  private async settle() {
+    this.pending = null
+    gsap.globalTimeline.timeScale(8)
+    while (this.busy) await new Promise((r) => setTimeout(r, 30))
+    gsap.globalTimeline.timeScale(1)
+  }
+
   async exit() {
     const d = this.d
-    this.pending = null
+    await this.settle()
     this.busy = true
     d.panel.setVisible(false)
     gsap.to(this.fx, { inflam: 0, duration: this.reduced ? 0 : 0.8 })
