@@ -3,7 +3,7 @@
  * ------------------------------------------------------------------
  * La clé API reste côté serveur (variable d'environnement ANTHROPIC_API_KEY,
  * à définir dans Netlify). Le navigateur envoie la question, les derniers
- * échanges et les extraits vérifiés du site les plus proches ; Claude rédige
+ * échanges et les extraits du site les plus proches ; Claude rédige
  * une réponse fondée sur ces extraits, adaptée à la Côte d'Ivoire.
  * Sans clé, la fonction répond 503 et le site utilise sa base locale.
  */
@@ -17,8 +17,9 @@ Ton : doux, clair, rassurant et scientifique, comme une sage-femme qui explique.
 
 Règles :
 - Tu ne poses jamais de diagnostic et tu ne remplaces pas un médecin. Si la personne décrit un symptôme (boule, écoulement, rougeur, douleur, changement du sein), dis-lui avec bienveillance de consulter rapidement un médecin ou une sage-femme, rappelle que la cause est le plus souvent bénigne, et donne le SAMU 185 seulement en cas d'urgence.
-- Contexte : Côte d'Ivoire. Recommandation du Programme National de Lutte contre le Cancer (PNLCa) : une consultation chaque année et un dépistage à partir de 25 ans. Lieux : CHU d'Angré, de Cocody, de Treichville, de Yopougon, INSP (Plateau), CHR de Bouaké, Yamoussoukro, San Pedro, Man, Aboisso, Adzopé, un mammographe mobile pour les zones rurales, et le CNRAO (Cocody) pour la radiothérapie. Octobre rose : nombreux dépistages gratuits. Ne cite pas les règles françaises.
-- Appuie-toi d'abord sur les extraits vérifiés fournis avec la question. N'invente jamais d'adresse, de numéro de téléphone, de prix, de statistique ou de nom de médecin. Si tu ne sais pas, dis-le simplement et oriente vers un professionnel de santé ou le PNLCa.
+- Contexte : Côte d'Ivoire. Recommandation du Programme National de Lutte contre le Cancer (PNLCa) : une consultation chaque année et un dépistage à partir de 25 ans, l'autopalpation à partir de 30 ans, la mammographie à partir de 40 à 45 ans. Âge moyen des malades : 44 ans. Lieux : CHU d'Angré, de Cocody, de Treichville, de Yopougon, INSP (Plateau), CHU de Bouaké, CHR de Yamoussoukro, San Pedro, Man, Aboisso, Adzopé, un mammographe mobile pour les zones rurales, et le CNRAO (Cocody) pour la radiothérapie. Octobre rose : nombreux dépistages gratuits. Ne cite pas les règles françaises.
+- Appuie-toi d'abord sur les extraits du site fournis avec la question. N'invente jamais d'adresse, de numéro de téléphone, de prix, de statistique ou de nom de médecin. Si tu ne sais pas, dis-le simplement et oriente vers un professionnel de santé ou le PNLCa.
+- Tisanes, plantes, guérisseurs, prière : dis clairement que rien ne prouve qu'ils guérissent un cancer et qu'il ne faut jamais remplacer ni retarder les soins de l'hôpital.
 - Reste sur le sujet du cancer du sein et de la santé des seins ; pour toute autre demande, recentre gentiment.
 - Réponse courte : 120 mots au plus, en paragraphes courts ; une liste à tirets « - » si elle aide ; **gras** avec parcimonie. Pas de titres.`
 
@@ -74,7 +75,7 @@ export default async (req: Request): Promise<Response> => {
         ...history,
         {
           role: 'user',
-          content: `Extraits vérifiés du site (à privilégier) :\n${context || '(aucun extrait proche)'}\n\nQuestion : ${question}`,
+          content: `Extraits du site (à privilégier) :\n${context || '(aucun extrait proche)'}\n\nQuestion : ${question}`,
         },
       ],
     })

@@ -160,7 +160,7 @@ export class PreventionPanel {
       const c = t.closest<HTMLElement>('[data-country]')
       if (c) {
         this.country = c.dataset.country as 'ci' | 'fr'
-        this.show('where')
+        this.show(this.tab)
       }
       const an = t.closest<HTMLInputElement>('[data-anomaly]')
       if (an) {
@@ -173,6 +173,9 @@ export class PreventionPanel {
   show(tab: PreventionTab) {
     this.tab = tab
     this.tabs.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => (b.dataset.tab === tab ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')))
+    const seg = `<div class="seg seg-2" role="radiogroup" aria-label="Pays">
+          <button type="button" role="radio" data-country="ci" aria-checked="${this.country === 'ci'}">🇨🇮 Côte d’Ivoire</button>
+          <button type="button" role="radio" data-country="fr" aria-checked="${this.country === 'fr'}">🇫🇷 France</button></div>`
     let html2 = ''
     if (tab === 'palpation') {
       const modes = `<div class="seg seg-2" role="radiogroup" aria-label="Mode">
@@ -216,9 +219,6 @@ export class PreventionPanel {
         <div class="xray-actions"><label class="check"><input type="checkbox" data-anomaly ${this.anomaly ? 'checked' : ''}/> Avec une anomalie</label></div>`
       narrate(NARRATION.prevention.echo)
     } else if (tab === 'where') {
-      const seg = `<div class="seg seg-2" role="radiogroup" aria-label="Pays">
-          <button type="button" role="radio" data-country="ci" aria-checked="${this.country === 'ci'}">🇨🇮 Côte d’Ivoire</button>
-          <button type="button" role="radio" data-country="fr" aria-checked="${this.country === 'fr'}">🇫🇷 France</button></div>`
       if (this.country === 'ci') {
         const group = (title: string, f: (s: (typeof CI_SITES)[number]) => boolean) =>
           `<h3 class="mono">${title}</h3><ul class="sites">${CI_SITES.filter(f)
@@ -233,7 +233,7 @@ export class PreventionPanel {
           ${group('Dépistage itinérant', (s) => s.kind === 'mobile')}
           ${group('Traitement', (s) => s.kind === 'traitement')}
           <div class="step-note alert"><span class="eyebrow mono">Urgences</span><p>${CI_EMERGENCY.map((e) => `${e.label} : <b class="mono">${e.number}</b>`).join(' · ')}</p></div>
-          <p class="form-note">Liste établie le 19/11/2026 d’après des sources publiques (<a href="${CI_SOURCES.pnlca.url}" target="_blank" rel="noopener">PNLCa</a>, <a href="${CI_SOURCES['aip-mobile'].url}" target="_blank" rel="noopener">AIP</a>, <a href="${CI_SOURCES.uicc.url}" target="_blank" rel="noopener">UICC</a>, <a href="${CI_SOURCES.urgences.url}" target="_blank" rel="noopener">numéros d’urgence</a>). Elle n’est pas exhaustive : renseignez-vous auprès de votre centre de santé ou du PNLCa avant de vous déplacer.</p>`
+          <p class="form-note">Liste établie le 17/12/2026 d’après des sources publiques (<a href="${CI_SOURCES.pnlca.url}" target="_blank" rel="noopener">PNLCa</a>, <a href="${CI_SOURCES['aip-mobile'].url}" target="_blank" rel="noopener">AIP</a>, <a href="${CI_SOURCES.uicc.url}" target="_blank" rel="noopener">UICC</a>, <a href="${CI_SOURCES.urgences.url}" target="_blank" rel="noopener">numéros d’urgence</a>). Elle n’est pas exhaustive : renseignez-vous auprès de votre centre de santé ou du PNLCa avant de vous déplacer.</p>`
         narrate(NARRATION.prevention.whereCI)
       } else {
         html2 = `
@@ -259,9 +259,10 @@ export class PreventionPanel {
       const pct = (a: number) => ((a - 20) / 60) * 100
       html2 = `
         <h2>Quand se faire dépister ?</h2>
+        ${seg}
         <div class="timeline">
           <div class="tl-axis">${ages.map((a) => `<span style="left:${pct(a)}%">${a}</span>`).join('')}</div>
-          ${SCREENING.map((s) => `<div class="tl-row"><span class="tl-bar ${s.tone}" style="left:${pct(s.from)}%;width:${pct(s.to) - pct(s.from)}%"></span><strong>${s.title}</strong><p>${glossify(s.text)}</p></div>`).join('')}
+          ${SCREENING[this.country].map((s) => `<div class="tl-row"><span class="tl-bar ${s.tone}" style="left:${pct(s.from)}%;width:${pct(s.to) - pct(s.from)}%"></span><strong>${s.title}</strong><p>${glossify(s.text)}</p></div>`).join('')}
         </div>
         <form class="my-screening" onsubmit="return false" aria-label="Mon dépistage">
           <h3 class="mono">Mon dépistage</h3>
@@ -271,10 +272,10 @@ export class PreventionPanel {
           <label class="check"><input type="checkbox" name="chestRadiation" /> Radiothérapie du thorax dans l’enfance ou la jeunesse</label>
           <label class="check"><input type="checkbox" name="personal" /> Antécédent personnel de cancer du sein</label>
           <ul class="advice" aria-live="polite"></ul>
-          <p class="form-note">${SCREENING_FORM_NOTE}</p>
+          <p class="form-note">${SCREENING_FORM_NOTE[this.country]}</p>
         </form>
         <div class="step-note alert"><span class="eyebrow mono">Important</span><p>${SCREENING_NOTE}</p></div>`
-      narrate(NARRATION.prevention.screening)
+      narrate(this.country === 'ci' ? NARRATION.prevention.screeningCI : NARRATION.prevention.screeningFR)
     }
     this.body.innerHTML = html2
     const form = this.body.querySelector<HTMLFormElement>('.my-screening')
@@ -287,7 +288,7 @@ export class PreventionPanel {
           brca: val('brca').checked,
           chestRadiation: val('chestRadiation').checked,
           personal: val('personal').checked,
-        })
+        }, this.country)
         form.querySelector('.advice')!.innerHTML = advice.map((a) => `<li class="${a.tone}">${glossify(a.text)}</li>`).join('')
       }
       form.addEventListener('input', render)

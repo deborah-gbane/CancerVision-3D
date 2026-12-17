@@ -196,9 +196,13 @@ En France, de cinquante à soixante-quatorze ans, une invitation arrive par cour
 
 Certains facteurs ne se choisissent pas : l’âge, l’hérédité. D’autres sont entre nos mains. Bouger chaque jour, limiter l’alcool, ne pas fumer, garder un poids stable : autant de gestes qui réduisent le risque.
 
-### `f4f1f83b.mp3` — prevention.screening
+### `3bf7d9de.mp3` — prevention.screeningCI
 
-Dès vingt-cinq ans, un examen des seins par un professionnel, chaque année. De cinquante à soixante-quatorze ans, une mammographie tous les deux ans, dans le cadre du dépistage organisé. Et, à tout âge, un changement inhabituel justifie de consulter.
+Dès vingt-cinq ans, une consultation chaque année, avec un examen des seins. À partir de quarante à quarante-cinq ans, la mammographie est conseillée : demandez-la à votre médecin. Et, à tout âge, un changement inhabituel justifie de consulter.
+
+### `2555640b.mp3` — prevention.screeningFR
+
+En France, dès vingt-cinq ans, un examen des seins par un professionnel, chaque année. De cinquante à soixante-quatorze ans, une mammographie tous les deux ans, dans le cadre du dépistage organisé. Et, à tout âge, un changement inhabituel justifie de consulter.
 
 ### `55ca5b89.mp3` — morph.young
 

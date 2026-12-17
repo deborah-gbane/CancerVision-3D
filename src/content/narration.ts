@@ -84,8 +84,10 @@ export const NARRATION = {
     whereCI: 'En Côte d’Ivoire, le cancer du sein est le premier cancer de la femme, et il est encore trop souvent découvert tard. Les CHU d’Abidjan, l’Institut national de santé publique et plusieurs centres hospitaliers régionaux disposent d’un mammographe, et un camion de mammographie parcourt les zones rurales. En octobre, de nombreux dépistages gratuits sont organisés. N’attendez pas : à partir de vingt-cinq ans, une consultation chaque année.',
     whereFR: 'En France, de cinquante à soixante-quatorze ans, une invitation arrive par courrier tous les deux ans. La mammographie est alors prise en charge à cent pour cent, chez le radiologue agréé de votre choix.',
     risk: 'Certains facteurs ne se choisissent pas : l’âge, l’hérédité. D’autres sont entre nos mains. Bouger chaque jour, limiter l’alcool, ne pas fumer, garder un poids stable : autant de gestes qui réduisent le risque.',
-    screening:
-      'Dès vingt-cinq ans, un examen des seins par un professionnel, chaque année. De cinquante à soixante-quatorze ans, une mammographie tous les deux ans, dans le cadre du dépistage organisé. Et, à tout âge, un changement inhabituel justifie de consulter.',
+    screeningCI:
+      'Dès vingt-cinq ans, une consultation chaque année, avec un examen des seins. À partir de quarante à quarante-cinq ans, la mammographie est conseillée : demandez-la à votre médecin. Et, à tout âge, un changement inhabituel justifie de consulter.',
+    screeningFR:
+      'En France, dès vingt-cinq ans, un examen des seins par un professionnel, chaque année. De cinquante à soixante-quatorze ans, une mammographie tous les deux ans, dans le cadre du dépistage organisé. Et, à tout âge, un changement inhabituel justifie de consulter.',
   },
 
   morph: {

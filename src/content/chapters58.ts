@@ -57,15 +57,24 @@ export const RISK_FACTORS: { icon: string; title: string; text: string; kind: 'p
   { icon: '⚖️', title: 'Poids', text: 'Le surpoids après la ménopause augmente le risque.', kind: 'risk' },
   { icon: '🤱', title: 'Allaitement', text: 'Allaiter réduit légèrement le risque.', kind: 'protect' },
   { icon: '💊', title: 'Traitement hormonal de la ménopause', text: 'Il augmente un peu le risque : à discuter avec son médecin.', kind: 'risk' },
-  { icon: '🎂', title: 'Âge', text: 'Le risque augmente avec l’âge : près de 8 cancers sur 10 surviennent après 50 ans.', kind: 'fixed' },
+  { icon: '🎂', title: 'Âge', text: 'Le risque augmente avec l’âge, mais on peut être touchée jeune : en Côte d’Ivoire, l’âge moyen des femmes malades est de 44 ans (PNLCa).', kind: 'fixed' },
   { icon: '🧬', title: 'Antécédents familiaux, génétique', text: 'Une mutation BRCA1/2 ou plusieurs cas dans la famille justifient un suivi adapté.', kind: 'fixed' },
 ]
 
-export const SCREENING: { from: number; to: number; title: string; text: string; tone: 'cyan' | 'gold' | 'red' }[] = [
-  { from: 25, to: 80, title: 'Examen clinique', text: 'Dès 25 ans, une palpation des seins par un médecin ou une sage-femme, une fois par an.', tone: 'cyan' },
+export type Country = 'ci' | 'fr'
+export type Advice = { tone: 'cyan' | 'gold' | 'red'; text: string }
+type ScreeningRow = { from: number; to: number; title: string; text: string; tone: Advice['tone'] }
+const CLINICAL: ScreeningRow = { from: 25, to: 80, title: 'Examen clinique', text: 'Dès 25 ans, une palpation des seins par un médecin ou une sage-femme, une fois par an.', tone: 'cyan' }
+/* Côte d'Ivoire : âges donnés par le directeur du PNLCa (Afrik.com, oct. 2026) ; le plan national 2022-2025 vise la mammographie chez les femmes de 40 ans et plus. */
+export const SCREENING: Record<Country, ScreeningRow[]> = { ci: [
+  CLINICAL,
+  { from: 40, to: 80, title: 'Mammographie', text: 'À partir de 40 à 45 ans. N’attendez pas une invitation : demandez-la à votre médecin ou à votre centre de santé, qui fixera le rythme avec vous.', tone: 'gold' },
+  { from: 25, to: 80, title: 'Risque élevé', text: 'Mutation génétique connue, ou plusieurs cas dans la famille : parlez-en tôt à un médecin, le suivi commence souvent plus jeune.', tone: 'red' },
+], fr: [
+  CLINICAL,
   { from: 50, to: 74, title: 'Dépistage organisé', text: 'De 50 à 74 ans, mammographie et examen clinique tous les 2 ans, sur invitation, pris en charge à 100 %.', tone: 'gold' },
   { from: 30, to: 80, title: 'Risque élevé', text: 'En cas de prédisposition génétique ou d’antécédents, suivi spécifique (souvent IRM) dès 30 ans, à organiser avec un médecin.', tone: 'red' },
-]
+] }
 export const SCREENING_NOTE = 'Quel que soit l’âge, un signe inhabituel justifie de consulter sans attendre le prochain dépistage.'
 
 /* ---------- 8. Quiz ---------- */
@@ -99,10 +108,10 @@ export const QUIZ: QuizQuestion[] = [
   },
   {
     kind: 'choice',
-    prompt: 'En France, le dépistage organisé concerne les femmes…',
-    choices: ['De 30 à 50 ans, chaque année', 'De 50 à 74 ans, tous les 2 ans', 'Après 75 ans uniquement', 'Uniquement en cas de symptôme'],
+    prompt: 'En Côte d’Ivoire, à partir de quel âge la mammographie est-elle conseillée ?',
+    choices: ['Dès 18 ans', 'À partir de 40 à 45 ans', 'Après 65 ans seulement', 'Uniquement si l’on a mal'],
     answer: 1,
-    explain: 'Mammographie et examen clinique tous les 2 ans entre 50 et 74 ans, pris en charge à 100 %.',
+    explain: 'Le directeur du PNLCa la conseille à partir de 40 à 45 ans, avec une consultation chaque année dès 25 ans. En France, le dépistage organisé va de 50 à 74 ans.',
   },
   {
     kind: 'choice',
@@ -120,7 +129,7 @@ export const QUIZ: QuizQuestion[] = [
   },
 ]
 
-/* ---------- 7 bis. Mon dépistage (indications générales, recommandations françaises HAS / INCa) ---------- */
+/* ---------- 7 bis. Mon dépistage : PNLCa pour la Côte d'Ivoire, HAS / INCa pour la France ---------- */
 export interface ScreeningProfile {
   age: number
   family: boolean
@@ -129,19 +138,23 @@ export interface ScreeningProfile {
   personal: boolean
 }
 
-export function screeningAdvice(p: ScreeningProfile): { tone: 'cyan' | 'gold' | 'red'; text: string }[] {
-  const out: { tone: 'cyan' | 'gold' | 'red'; text: string }[] = []
+export function screeningAdvice(p: ScreeningProfile, country: Country): Advice[] {
+  const out: Advice[] = [], ci = country === 'ci'
   const a = p.age
   if (p.brca) {
-    out.push({ tone: 'red', text: 'Mutation génétique connue : suivi spécialisé, avec examen clinique tous les 6 mois dès 20 ans, puis IRM et mammographie chaque année dès 30 ans, organisé par une équipe d’oncogénétique.' })
+    out.push({ tone: 'red', text: ci ? 'Mutation génétique connue : il faut un suivi spécialisé, plus tôt et plus fréquent. Demandez à votre médecin de vous orienter vers un CHU ou le CNRAO.' : 'Mutation génétique connue : suivi spécialisé, avec examen clinique tous les 6 mois dès 20 ans, puis IRM et mammographie chaque année dès 30 ans, organisé par une équipe d’oncogénétique.' })
   }
   if (p.personal) out.push({ tone: 'red', text: 'Antécédent personnel de cancer du sein : le suivi est défini par votre équipe de soins, en général une mammographie chaque année.' })
   if (p.chestRadiation) out.push({ tone: 'red', text: 'Radiothérapie du thorax pendant l’enfance ou la jeunesse : surveillance renforcée (IRM et mammographie) à partir de 8 ans après le traitement, à organiser avec votre médecin.' })
-  if (p.family && !p.brca) out.push({ tone: 'gold', text: 'Antécédents familiaux : parlez-en à votre médecin. Selon le nombre de cas et leur âge, une consultation d’oncogénétique et un suivi plus précoce peuvent être proposés.' })
+  if (p.family && !p.brca) out.push({ tone: 'gold', text: 'Antécédents familiaux : parlez-en à votre médecin. Selon le nombre de cas et leur âge, un suivi plus précoce peut être proposé.' })
   const high = p.brca || p.personal || p.chestRadiation
   if (!high) {
     if (a < 25) out.push({ tone: 'cyan', text: 'Avant 25 ans : pas d’examen de dépistage. Apprenez à connaître vos seins et consultez en cas de changement.' })
-    else if (a < 50) out.push({ tone: 'cyan', text: 'Un examen clinique des seins par un médecin ou une sage-femme, une fois par an.' })
+    else if (ci) {
+      out.push({ tone: 'cyan', text: 'Une consultation chaque année, avec un examen des seins par un médecin ou une sage-femme.' })
+      if (a >= 40) out.push({ tone: 'gold', text: a <= 74 ? 'La mammographie est conseillée à partir de 40 à 45 ans : parlez-en à votre médecin, qui fixera le rythme avec vous.' : 'Après 74 ans, l’intérêt d’une mammographie se décide avec votre médecin.' })
+      else if (a >= 30) out.push({ tone: 'cyan', text: 'Autopalpation conseillée à partir de 30 ans, en plus de la consultation.' })
+    } else if (a < 50) out.push({ tone: 'cyan', text: 'Un examen clinique des seins par un médecin ou une sage-femme, une fois par an.' })
     else if (a <= 74) {
       out.push({ tone: 'gold', text: 'Dépistage organisé : mammographie et examen clinique tous les 2 ans, sur invitation par courrier, pris en charge à 100 % sans avance de frais.' })
       out.push({ tone: 'cyan', text: 'Entre deux mammographies, un examen clinique annuel reste recommandé.' })
@@ -149,5 +162,7 @@ export function screeningAdvice(p: ScreeningProfile): { tone: 'cyan' | 'gold' | 
   }
   return out
 }
-export const SCREENING_FORM_NOTE =
-  'Indications générales issues des recommandations françaises (HAS, INCa). Elles ne remplacent pas l’avis de votre médecin. Aucune donnée n’est enregistrée ni envoyée.'
+export const SCREENING_FORM_NOTE: Record<Country, string> = {
+  ci: 'Âges conseillés par le directeur du PNLCa (octobre 2026). Ces indications générales ne remplacent pas l’avis de votre médecin. Aucune donnée n’est enregistrée ni envoyée.',
+  fr: 'Indications générales issues des recommandations françaises (HAS, INCa). Elles ne remplacent pas l’avis de votre médecin. Aucune donnée n’est enregistrée ni envoyée.',
+}

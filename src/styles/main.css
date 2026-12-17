@@ -3020,6 +3020,11 @@ dfn.gl:focus-visible {
   background: rgba(255, 46, 77, 0.1);
   font-size: 12.5px;
 }
+.msg-q {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--cyan-soft);
+}
 .msg-cta {
   display: block;
   margin-top: 10px;

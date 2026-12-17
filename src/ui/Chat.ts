@@ -2,7 +2,7 @@
  * Assistante « Une question ? » — interface de discussion professionnelle
  * ------------------------------------------------------------------
  *  - IA (Claude, via /api/assistant) quand le serveur est configuré, fondée sur
- *    les extraits vérifiés du site ; sinon base de réponses vérifiées, locale
+ *    les extraits du site ; sinon base de réponses préparées, locale
  *  - avatar, statut, indicateur « en train d'écrire », heure, sources,
  *    écoute, copie, avis 👍 👎, thèmes, dictée vocale, nouvelle conversation
  *  - un symptôme décrit déclenche toujours le bandeau d'orientation médicale
@@ -61,7 +61,7 @@ export class Chat {
           <span class="chat-avatar" aria-hidden="true"></span>
           <div class="chat-id">
             <strong>Assistante CancerVision</strong>
-            <span class="chat-status"><i></i><span data-mode-label>Réponses vérifiées · Côte d’Ivoire</span></span>
+            <span class="chat-status"><i></i><span data-mode-label>Réponses préparées · pas encore relues par un médecin</span></span>
           </div>
           <button type="button" class="chat-icon" data-new title="Nouvelle conversation" aria-label="Nouvelle conversation"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
           <button type="button" class="chat-icon" data-wide title="Agrandir" aria-label="Agrandir la fenêtre"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
@@ -127,7 +127,7 @@ export class Chat {
 
   private setMode(m: Mode) {
     this.mode = m
-    this.panel.querySelector('[data-mode-label]')!.textContent = m === 'ia' ? 'IA · fondée sur des sources vérifiées' : 'Réponses vérifiées · Côte d’Ivoire'
+    this.panel.querySelector('[data-mode-label]')!.textContent = m === 'ia' ? 'IA · pas encore relue par un médecin' : 'Réponses préparées · pas encore relues par un médecin'
     this.panel.classList.toggle('ai', m === 'ia')
   }
 
@@ -179,7 +179,7 @@ export class Chat {
     return el
   }
 
-  private botBubble(text: string, opts: { chapter?: number; action?: 'palpate'; symptom?: boolean; source: Mode }) {
+  private botBubble(text: string, opts: { chapter?: number; action?: 'palpate'; symptom?: boolean; matched?: string; source: Mode }) {
     const ch = opts.chapter ? SECTIONS.find((s) => s.index === opts.chapter) : undefined
     const alert = opts.symptom
       ? `<div class="msg-alert"><strong>À faire :</strong> consultez rapidement un médecin ou une sage-femme. Le plus souvent, la cause est bénigne. Urgence : SAMU <b>185</b>.</div>`
@@ -188,13 +188,13 @@ export class Chat {
       <div class="msg bot">
         <span class="chat-avatar sm" aria-hidden="true"></span>
         <div class="msg-body">
-          <div class="bubble">${alert}${render(text)}
+          <div class="bubble">${alert}${opts.matched ? `<p class="msg-q">${esc(opts.matched)}</p>` : ''}${render(text)}
             ${opts.action === 'palpate' ? `<button type="button" class="msg-cta" data-palpate>✋ Palper avec ma main</button>` : ''}
             ${ch ? `<button type="button" class="msg-link" data-ch="${ch.index}">Approfondir · Chapitre ${ch.index}, ${ch.title} →</button>` : ''}
           </div>
           <div class="msg-meta">
             <time>${this.time()}</time>
-            <span class="msg-src">${opts.source === 'ia' ? 'IA · sources : contenus vérifiés du site, PNLCa' : 'Sources : OMS, INCa, PNLCa'}</span>
+            <span class="msg-src">${opts.source === 'ia' ? 'IA · d’après les textes du site' : 'D’après OMS, INCa, PNLCa'}</span>
             <span class="msg-actions">
               <button type="button" data-act-msg="speak" title="Écouter" aria-label="Écouter la réponse">🔊</button>
               <button type="button" data-act-msg="copy" title="Copier" aria-label="Copier la réponse">⧉</button>
@@ -281,7 +281,7 @@ export class Chat {
     const dots = this.typing()
     const local = this.bot.ask(q)
     const started = performance.now()
-    const ai = await this.askAI(q)
+    const ai = local.fixed ? null : await this.askAI(q)
     // la réponse locale « s'écrit » brièvement, comme une vraie conversation
     const wait = Math.max(0, Math.min(1400, 450 + local.text.length * 2) - (performance.now() - started))
     await new Promise((r) => setTimeout(r, ai ? 0 : wait))
@@ -289,7 +289,7 @@ export class Chat {
     // le bandeau « À faire » porte déjà l'orientation médicale : pas de doublon dans le texte
     const localText = local.symptom ? local.text.replace(`${CHAT_SYMPTOM_NOTE}\n\n`, '').replace(CHAT_SYMPTOM_NOTE, '').trim() || CHAT_SYMPTOM_NOTE : local.text
     const text = ai ?? localText
-    this.botBubble(text, { chapter: local.chapter, action: local.action, symptom: local.symptom, source: ai ? 'ia' : 'local' })
+    this.botBubble(text, { chapter: local.chapter, action: local.action, symptom: local.symptom, matched: ai ? undefined : local.matched, source: ai ? 'ia' : 'local' })
     this.history.push({ role: 'user', content: q }, { role: 'assistant', content: text })
     this.suggest(local.related.length ? local.related : CHAT_SUGGESTIONS.slice(0, 3))
     this.onAnswer({ ...local, text })

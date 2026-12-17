@@ -12,7 +12,7 @@ import { STAGES, STAGE_DISCLAIMER } from '../src/content/stages.ts'
 import { COMPARE_ROWS, SIGNS, SIGNS_NOTE, PALPATION_STEPS, PALPATION_NOTE, RISK_FACTORS, SCREENING, SCREENING_NOTE, QUIZ } from '../src/content/chapters58.ts'
 import { GLOSSARY } from '../src/content/glossary.ts'
 import { NARRATION } from '../src/content/narration.ts'
-import { FAQ, CHAT_FALLBACK, CHAT_SYMPTOM_NOTE } from '../src/content/faq.ts'
+import { FAQ, CHAT_CRISIS, CHAT_FALLBACK, CHAT_SYMPTOM_NOTE } from '../src/content/faq.ts'
 import { CI_SITES, CI_KEY_FACTS, CI_EMERGENCY } from '../src/content/cotedivoire.ts'
 import { CARE_STEPS } from '../src/content/care.ts'
 
@@ -64,7 +64,7 @@ h('Chapitre 7 — Prévention et dépistage')
 PALPATION_STEPS.forEach((s, i) => item(`Autopalpation ${i + 1}`, s))
 item('Autopalpation — note', PALPATION_NOTE)
 for (const r of RISK_FACTORS) item(`Facteur : ${r.title}`, r.text)
-for (const s of SCREENING) item(`Dépistage : ${s.title} (${s.from}-${s.to} ans)`, s.text)
+for (const c of ['ci', 'fr'] as const) for (const s of SCREENING[c]) item(`Dépistage ${c === 'ci' ? 'Côte d’Ivoire' : 'France'} : ${s.title} (${s.from}-${s.to} ans)`, s.text)
 item('Dépistage — note', SCREENING_NOTE)
 h('Chapitre 8 — Quiz')
 QUIZ.forEach((q, i) => {
@@ -83,6 +83,7 @@ h('Assistant « Une question ? » (src/content/faq.ts)')
 for (const f of FAQ) item(f.q, f.a)
 item('Réponse si incertain', CHAT_FALLBACK)
 item('Réponse si symptôme décrit', CHAT_SYMPTOM_NOTE)
+item('Réponse si détresse', CHAT_CRISIS)
 h('Côte d’Ivoire — centres et repères (src/content/cotedivoire.ts) — À VÉRIFIER AVEC LE PNLCa')
 for (const f of CI_KEY_FACTS) item('Repère', f)
 for (const s of CI_SITES) item(`${s.name} (${s.city})`, s.offer)

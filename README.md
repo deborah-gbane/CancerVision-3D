@@ -13,6 +13,7 @@ Prérequis : Node.js 20 ou plus récent.
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # vérification TypeScript + build de production dans dist/
+npm test           # sécurité des réponses de santé (lancé aussi avant chaque mise en ligne)
 npm run preview    # sert dist/ en local
 ```
 
@@ -155,17 +156,17 @@ Conseils : bonne lumière, main à 40-70 cm de la caméra, paume face à l'écra
 ## Assistant « Une question ? »
 
 **Deux modes, choisis automatiquement :**
-- **IA (Claude)** quand le site est en ligne avec la fonction `netlify/functions/assistant.mts` et la variable d'environnement `ANTHROPIC_API_KEY` définie dans Netlify (Site settings → Environment variables). La clé reste sur le serveur. Chaque question est envoyée à Anthropic avec les extraits vérifiés du site les plus proches ; le modèle (`claude-opus-5-5`, effort faible) répond dans le cadre défini par le prompt système (Côte d'Ivoire, pas de diagnostic, pas d'invention). Un modèle de secours prend le relais si une requête est refusée par un filtre de sécurité. Coût : quelques centimes pour des centaines de questions courtes ; surveiller la console Anthropic.
-- **Base vérifiée locale** sinon (développement, hors ligne, clé absente) : réponses validées, aucune donnée envoyée.
+- **IA (Claude)** quand le site est en ligne avec la fonction `netlify/functions/assistant.mts` et la variable d'environnement `ANTHROPIC_API_KEY` définie dans Netlify (Site settings → Environment variables). La clé reste sur le serveur. Chaque question est envoyée à Anthropic avec les extraits du site les plus proches ; le modèle (`claude-opus-5-5`, effort faible) répond dans le cadre défini par le prompt système (Côte d'Ivoire, pas de diagnostic, pas d'invention). Un modèle de secours prend le relais si une requête est refusée par un filtre de sécurité. Coût : quelques centimes pour des centaines de questions courtes ; surveiller la console Anthropic.
+- **Base locale préparée, pas encore relue par un médecin** sinon (développement, hors ligne, clé absente) : aucune donnée envoyée.
 Test local du mode IA : `ANTHROPIC_API_KEY=… npx netlify dev`.
 
 
-Bouton 💬 en bas à droite. L'assistant fonctionne **entièrement dans le navigateur** : aucune question n'est envoyée à un serveur. Il cherche dans une base de réponses validées (`src/content/faq.ts` + contenus du site + glossaire) et, s'il n'est pas sûr, le dit au lieu d'inventer. Un symptôme décrit (« j'ai une boule… ») déclenche toujours un message d'orientation vers un médecin et les numéros d'urgence.
+Bouton 💬 en bas à droite. L'assistant fonctionne **entièrement dans le navigateur** : aucune question n'est envoyée à un serveur. Il cherche dans une base de réponses préparées (`src/content/faq.ts` + contenus du site + glossaire) et, s'il n'est pas sûr, le dit au lieu d'inventer. Un symptôme décrit (« j'ai une boule… ») déclenche toujours un message d'orientation vers un médecin et les numéros d'urgence.
 Pour enrichir l'assistant : ajouter des entrées dans `src/content/faq.ts` (question, mots-clés, réponse, chapitre).
 
 ## Côte d'Ivoire
 
-Chapitre 7, onglet « Où se dépister » : CHU d'Abidjan, INSP, CHR de l'intérieur, mammographe mobile, CNRAO pour les traitements, numéros d'urgence (SAMU 185, pompiers 180). Liste établie le 19/11/2026 à partir de sources publiques citées sur la page ; **aucun numéro de téléphone de centre** n'est donné faute de source fiable. À mettre à jour avec le PNLCa (`src/content/cotedivoire.ts`).
+Chapitre 7, onglet « Où se dépister » : CHU d'Abidjan, INSP, CHR de l'intérieur, mammographe mobile, CNRAO pour les traitements, numéros d'urgence (SAMU 185, pompiers 180). Liste établie le 17/12/2026 à partir de sources publiques citées sur la page ; **aucun numéro de téléphone de centre** n'est donné faute de source fiable. À mettre à jour avec le PNLCa (`src/content/cotedivoire.ts`).
 
 ## Voix enregistrée
 
@@ -173,7 +174,7 @@ Chapitre 7, onglet « Où se dépister » : CHU d'Abidjan, INSP, CHR de l'intér
 
 ## Relecture médicale
 
-`npm run export:contenu` génère [docs/CONTENU_A_RELIRE.md](docs/CONTENU_A_RELIRE.md) : les 121 textes éducatifs du site sous forme de liste à cocher, à faire valider par un professionnel de santé. Les corrections se font dans `src/content/`.
+`npm run export:contenu` génère [docs/CONTENU_A_RELIRE.md](docs/CONTENU_A_RELIRE.md) : les textes éducatifs du site sous forme de liste à cocher, à faire valider par un professionnel de santé. Les corrections se font dans `src/content/`.
 
 ## Mise en ligne
 
